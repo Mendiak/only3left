@@ -4,7 +4,7 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 
 export function SpecimenCaption({ children }: { children: ReactNode }) {
-  return <p className="text-[10px] leading-4 text-muted/70">{children}</p>;
+  return <p className="text-[10px] leading-4 text-muted">{children}</p>;
 }
 
 export function SpecimenProgress({
@@ -102,7 +102,7 @@ export function DemoPauseButton({
       type="button"
       onClick={onToggle}
       aria-pressed={paused}
-      className="text-[10px] uppercase tracking-[0.12em] text-muted/70 underline underline-offset-2 transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+      className="text-[10px] uppercase tracking-[0.12em] text-muted underline underline-offset-2 transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
     >
       {paused
         ? locale === "es"

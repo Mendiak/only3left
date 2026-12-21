@@ -476,7 +476,7 @@ export function TrapRevealer({
                   </button>
                 </div>
                 {callouts.length > 0 && (
-                  <p className="mt-3 text-[10px] leading-4 text-muted/60">
+                  <p className="mt-3 text-[10px] leading-4 text-muted">
                     {locale === "es"
                       ? "Los números señalan los elementos que sostienen la trampa."
                       : "The numbers point to the elements that hold the trick together."}
@@ -489,7 +489,7 @@ export function TrapRevealer({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[10px] uppercase tracking-[0.14em] text-muted/60">
+        <p className="text-[10px] uppercase tracking-[0.14em] text-muted">
           {locale === "es" ? "Espécimen interactivo" : "Interactive specimen"}
         </p>
         <button

@@ -70,7 +70,7 @@ export function ManipulationMeter({
           <div key={d.key} className="space-y-1">
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted">{locale === "es" ? d.label.es : d.label.en}</span>
-              <span className={`font-mono ${d.score > 0.7 ? "text-red-400" : d.score > 0.4 ? "text-yellow-400" : "text-muted/50"}`}>
+              <span className={`font-mono ${d.score > 0.7 ? "text-red-400" : d.score > 0.4 ? "text-yellow-400" : "text-muted"}`}>
                 {Math.round(d.score * 100)}%
               </span>
             </div>
@@ -88,7 +88,7 @@ export function ManipulationMeter({
       </div>
 
       {expanded && (
-        <p className="text-[10px] text-muted/30 leading-relaxed">
+        <p className="text-[10px] text-muted leading-relaxed">
           {locale === "es"
             ? "Estas cinco dimensiones miden cómo el patrón explota diferentes sesgos cognitivos. Cada patrón puntúa distinto según su categoría."
             : "These five dimensions measure how the pattern exploits different cognitive biases. Each pattern scores differently based on its category."}

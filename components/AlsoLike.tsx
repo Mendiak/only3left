@@ -41,6 +41,7 @@ export function AlsoLike({ currentSlug, locale = "en" }: { currentSlug: string; 
           </p>
         </div>
         <Link
+          prefetch={false}
           href={`${prefix}/categories/${categorySlug}`}
           className="text-xs uppercase tracking-[0.18em] text-accent transition hover:text-paper"
         >
@@ -50,13 +51,14 @@ export function AlsoLike({ currentSlug, locale = "en" }: { currentSlug: string; 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ranked.map((p) => (
           <Link
+            prefetch={false}
             key={p.slug}
             href={`${prefix}/patterns/${p.slug}`}
             className="group border border-white/10 bg-ink p-4 transition hover:border-accent/40 hover:bg-accent/5"
           >
-            <p className="text-[10px] uppercase tracking-widest text-muted/40">{p.category}</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted">{p.category}</p>
             <p className="mt-1.5 text-sm font-bold text-paper group-hover:text-accent transition">{p.title}</p>
-            <p className="mt-1.5 text-xs text-muted/60 line-clamp-2">{p.summary}</p>
+            <p className="mt-1.5 text-xs text-muted line-clamp-2">{p.summary}</p>
           </Link>
         ))}
       </div>

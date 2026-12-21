@@ -144,7 +144,7 @@ export function FakeScarcityExample({ locale = "en" }: { locale?: Locale }) {
         {stage === "success" && (
           <div className="animate-in border-t border-white/10 pt-4 text-center">
             <p className="text-xl font-black text-accent">✓ {tx(locale, "Reserved!", "¡Reservado!")}</p>
-            <p className="mt-2 text-xs leading-5 text-muted/70">
+            <p className="mt-2 text-xs leading-5 text-muted">
               {tx(locale, "You paid 47€ more than the original room.", "Pagaste 47€ más que la habitación original.")}
             </p>
             <button
@@ -300,7 +300,7 @@ export function CountdownResetExample({ locale = "en" }: { locale?: Locale }) {
         </p>
         <Button full onClick={handleClaim}>{tx(locale, "Claim discount", "Consigue el descuento")}</Button>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[10px] text-muted/40">
+          <p className="text-[10px] text-muted">
             {resets > 0
               ? tx(locale, `Reset ${resets} time(s)`, `Reiniciado ${resets} vez/veces`)
               : tx(locale, "This offer never actually expires", "Esta oferta nunca caduca realmente")}
@@ -400,7 +400,7 @@ export function ScarcityLadderExample({ locale = "en" }: { locale?: Locale }) {
               ))}
             </div>
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] text-muted/40">
+              <p className="text-[10px] text-muted">
                 {dismissals > 0
                   ? tx(locale, `Dismissed: ${dismissals}`, `Descartados: ${dismissals}`)
                   : tx(locale, "Tap a badge to dismiss it", "Toca una insignia para descartarla")}
@@ -408,7 +408,7 @@ export function ScarcityLadderExample({ locale = "en" }: { locale?: Locale }) {
               <DemoPauseButton paused={paused} onToggle={() => setPaused((value) => !value)} locale={locale} />
             </div>
             <Button full onClick={() => setBooked(true)}>{tx(locale, "Book now", "Reservar ahora")}</Button>
-            <p className="text-[10px] text-center text-muted/40" aria-live="polite">
+            <p className="text-[10px] text-center text-muted" aria-live="polite">
               {cycle > 0
                 ? tx(locale, `Pressure wave #${cycle + 1}`, `Oleada de presión #${cycle + 1}`)
                 : tx(locale, "Dismiss them all and see what happens", "Descártalas todas y mira qué pasa")}
@@ -481,7 +481,7 @@ export function DecoyPricingExample({ locale = "en" }: { locale?: Locale }) {
             )}
             {showTrick && (
               <div className="mt-3 space-y-1">
-                <div className="flex items-center justify-between text-[10px] text-muted/40">
+                <div className="flex items-center justify-between text-[10px] text-muted">
                   <span>{plan.per}</span>
                   <span>{plan.price}€</span>
                 </div>
@@ -609,7 +609,7 @@ export function DripPricingExample({ locale = "en" }: { locale?: Locale }) {
           )}
         </div>
         {!allRevealed && (
-          <p className="text-xs text-muted/50">
+          <p className="text-xs text-muted">
             {tx(locale, `Extra cost ${shown} of ${fees.length}…`, `Coste extra ${shown} de ${fees.length}…`)}
           </p>
         )}
@@ -640,7 +640,7 @@ export function DripPricingExample({ locale = "en" }: { locale?: Locale }) {
                 ? tx(locale, "Pay now", "Pagar ahora")
                 : tx(locale, "Continue to payment", "Continuar al pago")}
             </Button>
-            <p className="text-center text-[10px] text-muted/40">
+            <p className="text-center text-[10px] text-muted">
               {tx(locale, "Each click reveals the next extra cost.", "Cada clic revela el siguiente coste extra.")}
             </p>
           </>
@@ -679,7 +679,7 @@ export function ComparisonPreventionExample({ locale = "en" }: { locale?: Locale
             ? (locale === "es" ? "Ver precios originales" : "Show original prices")
             : (locale === "es" ? "Normalizar a €/mes" : "Normalize to €/mo")}
         </button>
-        <span className="text-[10px] text-muted/40" aria-live="polite">
+        <span className="text-[10px] text-muted" aria-live="polite">
           {selected !== null
             ? tx(locale, `Selected: ${plans[selected].name}`, `Seleccionado: ${plans[selected].name}`)
             : tx(locale, "Click a plan", "Toca un plan")}
@@ -707,14 +707,14 @@ export function ComparisonPreventionExample({ locale = "en" }: { locale?: Locale
             <p className="mt-3 text-sm font-semibold text-accent">{plan.metric}</p>
             <p className="mt-2 text-sm leading-6 text-muted">{plan.detail}</p>
             {normalize && (
-              <span className="mt-3 block border-t border-white/10 pt-3 text-[10px] text-muted/50">
+              <span className="mt-3 block border-t border-white/10 pt-3 text-[10px] text-muted">
                 {plan.unit === "mo" && tx(locale, "No change", "Sin cambios")}
                 {plan.unit === "yr" && tx(locale, "84€/yr = 7€/mo", "84€/año = 7€/mes")}
                 {plan.unit === "task" && tx(locale, "Est.: 300 tasks/mo", "Estimado: 300 tareas/mes")}
               </span>
             )}
             {!normalize && (
-              <span className="mt-4 block text-[10px] italic text-muted/40">
+              <span className="mt-4 block text-[10px] italic text-muted">
                 {locale === "es" ? "* No comparable directamente" : "* Not directly comparable"}
               </span>
             )}
@@ -728,7 +728,7 @@ export function ComparisonPreventionExample({ locale = "en" }: { locale?: Locale
             : "With normalized pricing: Growth is 7€/mo — cheaper than Starter (9€/mo)"}
         </div>
       )}
-      <p className="text-center text-[10px] text-muted/30">
+      <p className="text-center text-[10px] text-muted">
         {locale === "es" ? "Transparencia de precios™" : "Pricing Transparency™"}
       </p>
     </div>
@@ -786,7 +786,7 @@ export function FakeDiscountExample({ locale = "en" }: { locale?: Locale }) {
           </button>
           <span className="pb-1 text-sm font-bold text-accent">{tx(locale, "80% off", "80% descuento")}</span>
         </div>
-        <p className="text-[10px] text-muted/40" aria-live="polite">
+        <p className="text-[10px] text-muted" aria-live="polite">
           {locale === "es"
             ? `Precio de referencia: ${fakePrice}€ (toca la cifra tachada para inflarla tú mismo)`
             : `Reference price: ${fakePrice}€ (tap the crossed-out figure to inflate it yourself)`}
@@ -1102,7 +1102,7 @@ export function BaitAndSwitchExample({ locale = "en" }: { locale?: Locale }) {
             <button
               type="button"
               onClick={() => setError(tx(locale, "Guest downloads are not available. Please create an account.", "Las descargas para invitados no están disponibles. Crea una cuenta."))}
-              className="text-xs text-muted/60 underline transition hover:text-muted"
+              className="text-xs text-muted underline transition hover:text-muted"
             >
               {tx(locale, "Continue without an account", "Continuar sin cuenta")}
             </button>
@@ -1134,7 +1134,7 @@ export function BaitAndSwitchExample({ locale = "en" }: { locale?: Locale }) {
                 setCode("0000");
                 setError(tx(locale, "Code resent. (Fine, it's always 0000.)", "Código reenviado. (Vale, siempre es 0000.)"));
               }}
-              className="text-xs text-muted/60 underline transition hover:text-muted"
+              className="text-xs text-muted underline transition hover:text-muted"
             >
               {tx(locale, "Resend code", "Reenviar código")}
             </button>
@@ -1153,7 +1153,7 @@ export function BaitAndSwitchExample({ locale = "en" }: { locale?: Locale }) {
             <button
               type="button"
               onClick={reset}
-              className="text-xs text-muted/60 underline transition hover:text-muted"
+              className="text-xs text-muted underline transition hover:text-muted"
             >
               {tx(locale, "Forget it, start over", "Déjalo, empezar de nuevo")}
             </button>
@@ -1194,7 +1194,7 @@ export function BaitAndSwitchExample({ locale = "en" }: { locale?: Locale }) {
               <li
                 key={item}
                 className={`flex gap-3 border-b border-white/5 pb-3 text-sm transition-colors ${
-                  current ? "text-paper" : done ? "text-accent/70" : "text-muted/40"
+                  current ? "text-paper" : done ? "text-accent/70" : "text-muted"
                 }`}
               >
                 <span
@@ -1210,7 +1210,7 @@ export function BaitAndSwitchExample({ locale = "en" }: { locale?: Locale }) {
                 </span>
                 <span>
                   <span className="block font-semibold">{stepTitles[item]}</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-muted/60">{stepNotes[item]}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-muted">{stepNotes[item]}</span>
                 </span>
               </li>
             );
@@ -1394,13 +1394,13 @@ export function PreselectedOptionsExample({ locale = "en" }: { locale?: Locale }
           >
             {locale === "es" ? "Quitar todos los extras" : "Remove all add-ons"}
           </button>
-          <span className="text-[10px] text-muted/40">
+          <span className="text-[10px] text-muted">
             {locale === "es"
               ? `Reactivados: ${reenabled}`
               : `Re-enabled: ${reenabled}`}
           </span>
         </div>
-        <p className="text-[10px] text-muted/30">
+        <p className="text-[10px] text-muted">
           {locale === "es" ? "Las opciones se reactivan solas" : "Options re-enable themselves"}
         </p>
       </div>
@@ -1504,7 +1504,7 @@ export function SneakIntoBasketExample({ locale = "en" }: { locale?: Locale }) {
             </div>
           </div>
         ))}
-        <p className="text-[10px] text-muted/40" aria-live="polite">
+        <p className="text-[10px] text-muted" aria-live="polite">
           {sneakedBack > 0
             ? tx(locale, `Re-added by itself ${sneakedBack} time(s)`, `Se ha vuelto a añadir solo ${sneakedBack} vez/veces`)
             : tx(locale, "Remove an extra and watch what happens", "Quita un extra y mira qué pasa")}
@@ -1530,7 +1530,7 @@ export function SneakIntoBasketExample({ locale = "en" }: { locale?: Locale }) {
         ) : (
           <>
             <Button full onClick={() => setCheckout(true)}>{tx(locale, "Checkout", "Pagar")}</Button>
-            <p className="text-[10px] text-center text-muted/30">
+            <p className="text-[10px] text-center text-muted">
               {tx(locale, "Extras appear by themselves...", "Los extras aparecen solos...")}
             </p>
           </>
@@ -1590,7 +1590,7 @@ export function FrequentlyBoughtTogetherExample({ locale = "en" }: { locale?: Lo
   };
 
   const reset = () => {
-    setChecked(alwaysChecked);
+    setChecked([...ALWAYS_CHECKED]);
     setSaved(false);
   };
 
@@ -1615,7 +1615,7 @@ export function FrequentlyBoughtTogetherExample({ locale = "en" }: { locale?: Lo
                     ? "cursor-default border-accent/20 bg-accent/5 text-paper"
                     : checked[i]
                       ? "border-white/10 bg-ink text-paper hover:border-accent/40"
-                      : "border-white/5 bg-white/[0.02] text-muted/50 hover:border-accent/30"
+                      : "border-white/5 bg-white/[0.02] text-muted hover:border-accent/30"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -1670,7 +1670,7 @@ export function FrequentlyBoughtTogetherExample({ locale = "en" }: { locale?: Lo
         )}
 
         {checked.filter(Boolean).length < 3 && !saved && (
-          <p className="text-center text-[10px] text-muted/40" aria-live="polite">
+          <p className="text-center text-[10px] text-muted" aria-live="polite">
             {tx(locale, "Add-ons re-enable themselves...", "Los complementos se reactivan solos...")}
           </p>
         )}

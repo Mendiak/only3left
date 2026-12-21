@@ -97,7 +97,7 @@ export function PillarPageView({ locale }: { locale: Locale }) {
                   href={`${prefix}/patterns/${slug}`}
                   className="group border border-white/10 bg-surface p-4 transition hover:border-accent/50"
                 >
-                  <p className="text-[10px] uppercase tracking-widest text-muted/50">{pattern.category}</p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted">{pattern.category}</p>
                   <p className="mt-1 font-semibold text-paper group-hover:text-accent">{pattern.title}</p>
                   <p className="mt-1 text-sm leading-6 text-muted">{pattern.summary}</p>
                 </Link>

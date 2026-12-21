@@ -6,8 +6,9 @@ import { useEffect, useState, useCallback, useRef } from "react";
  * Contrast floor for this demo toast:
  * - Any readable copy uses `text-muted` (#888888): 5.58:1 on the ink/surface
  *   background, which passes WCAG AA for normal text.
- * - Never drop informational text below `text-muted/80` (3.94:1) and reserve
- *   anything under 3:1 for purely decorative elements.
+ * - Never drop informational text to a lower-opacity muted variant: any
+ *   `text-muted/<alpha>` on the dark surfaces falls below the 4.5:1 AA floor.
+ * - Reserve ratios under 3:1 for purely decorative elements.
  * - The tiny close target in "hard-close" is intentional (that is the dark
  *   pattern), but it stays perceivable and keyboard reachable.
  * - `contrast-more:` overrides bump the weakest text for users who request it.

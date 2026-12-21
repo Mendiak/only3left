@@ -64,7 +64,7 @@ export function RoachMotelExample({ locale = "en" }: { locale?: Locale }) {
             "Te enviaremos un email de confirmación en 3-5 días hábiles. Mientras tanto, disfruta de tu cuenta."
           )}
         </p>
-        <p className="mt-6 text-[10px] text-muted/40">{tx(locale, "3 retention screens bypassed", "3 pantallas de retención superadas")}</p>
+        <p className="mt-6 text-[10px] text-muted">{tx(locale, "3 retention screens bypassed", "3 pantallas de retención superadas")}</p>
         <p aria-live="polite" className="mt-4 text-xs text-muted">
           {tx(locale, `Cancellation attempts: ${attempts}`, `Intentos de cancelación: ${attempts}`)}
         </p>
@@ -101,7 +101,7 @@ export function RoachMotelExample({ locale = "en" }: { locale?: Locale }) {
                 {tx(locale, "I still want to cancel", "Sigo queriendo cancelar")}
               </button>
             </div>
-            <p aria-live="polite" className="text-[10px] text-muted/40">
+            <p aria-live="polite" className="text-[10px] text-muted">
               {tx(locale, `Cancellation attempt ${attempts}`, `Intento de cancelación ${attempts}`)}
             </p>
           </div>
@@ -243,7 +243,7 @@ export function HiddenCancellationExample({ locale = "en" }: { locale?: Locale }
         <p className="mt-2 text-sm leading-6 text-muted">
           {tx(locale, "Pending a call from our retention team within 48 hours.", "Pendiente de una llamada de nuestro equipo de retención en 48 horas.")}
         </p>
-        <p className="mt-4 text-[10px] text-muted/40">
+        <p className="mt-4 text-[10px] text-muted">
           {tx(locale, "You found item 20 of 20. Your reward is a phone queue.", "Encontraste el ítem 20 de 20. Tu recompensa es una cola telefónica.")}
         </p>
         <button
@@ -277,7 +277,7 @@ export function HiddenCancellationExample({ locale = "en" }: { locale?: Locale }
               setSearchMessage(null);
             }}
             placeholder={tx(locale, "Search settings…", "Buscar ajustes…")}
-            className={`w-full border border-white/10 bg-ink px-3 py-2 text-sm text-paper outline-none transition placeholder:text-muted/40 focus:border-accent/60 ${focusRing}`}
+            className={`w-full border border-white/10 bg-ink px-3 py-2 text-sm text-paper outline-none transition placeholder:text-muted focus:border-accent/60 ${focusRing}`}
           />
         </label>
         <button
@@ -313,7 +313,7 @@ export function HiddenCancellationExample({ locale = "en" }: { locale?: Locale }
           return (
             <div
               key={item}
-              className={`flex items-center justify-between border border-white/10 bg-ink p-3 text-sm ${isCancel ? "text-muted/30" : "text-paper"}`}
+              className={`flex items-center justify-between border border-white/10 bg-ink p-3 text-sm ${isCancel ? "text-muted" : "text-paper"}`}
             >
               <span>{item}</span>
               <span className="text-muted">{i + 1}</span>
@@ -329,7 +329,7 @@ export function HiddenCancellationExample({ locale = "en" }: { locale?: Locale }
         >
           {tx(locale, "Find 'cancel'", "Buscar 'cancelar'")}
         </button>
-        <p aria-live="polite" className="text-[10px] text-muted/40">
+        <p aria-live="polite" className="text-[10px] text-muted">
           {found
             ? tx(locale, "Found! (item 20 of 20)", "¡Encontrado! (ítem 20 de 20)")
             : tx(locale, `Scroll: ${scrollPct}%`, `Scroll: ${scrollPct}%`)}
@@ -726,14 +726,14 @@ export function ForcedRegistrationExample({ locale = "en" }: { locale?: Locale }
               onFocus={() => setDodged(true)}
               onClick={() => setDodged(true)}
               className={`block w-full text-center text-xs underline underline-offset-4 transition-all duration-200 disabled:cursor-not-allowed ${focusRing} ${
-                dodged ? "translate-x-2 text-muted/20" : "text-muted/40 hover:text-muted/20"
+                dodged ? "translate-x-2 text-muted" : "text-muted hover:text-muted"
               }`}
             >
               {dodged
                 ? tx(locale, "Continue as guest (unavailable)", "Seguir como invitado (no disponible)")
                 : tx(locale, "Continue as guest", "Seguir como invitado")}
             </button>
-            <p aria-live="polite" className="min-h-4 text-center text-[10px] text-muted/40">
+            <p aria-live="polite" className="min-h-4 text-center text-[10px] text-muted">
               {dodged ? tx(locale, "Nice try — guest checkout is not available.", "Buen intento: el pago como invitado no está disponible.") : ""}
             </p>
           </div>
@@ -745,7 +745,7 @@ export function ForcedRegistrationExample({ locale = "en" }: { locale?: Locale }
             <p className="text-sm text-muted">
               {tx(locale, "You're registered and signed in. There was never a guest option.", "Ya estás registrado y con sesión iniciada. Nunca hubo opción de invitado.")}
             </p>
-            <p className="text-[10px] text-muted/40">{tx(locale, "Welcome to our database.", "Bienvenido a nuestra base de datos.")}</p>
+            <p className="text-[10px] text-muted">{tx(locale, "Welcome to our database.", "Bienvenido a nuestra base de datos.")}</p>
             <Button type="button" full onClick={reset} className={focusRing}>
               {tx(locale, "Try again", "Probar de nuevo")}
             </Button>
@@ -829,7 +829,7 @@ export function AutoplayTrapExample({ locale = "en" }: { locale?: Locale }) {
           {cancelling ? tx(locale, "Disabling…", "Desactivando…") : tx(locale, "Cancel autoplay", "Cancelar autoplay")}
         </button>
         <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-          <p aria-live="polite" className="text-[10px] text-muted/60">
+          <p aria-live="polite" className="text-[10px] text-muted">
             {tx(locale, `Disable attempts: ${attempts}`, `Intentos de desactivar: ${attempts}`)}
           </p>
           {reducedMotion ? (

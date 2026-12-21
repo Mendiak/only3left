@@ -43,8 +43,8 @@ export function ReferenceList({
                 <span aria-hidden="true"> ↗</span>
                 <span className="sr-only"> ({locale === "es" ? "se abre en una pestaña nueva" : "opens in a new tab"})</span>
               </a>
-              <span className="ml-2 text-xs uppercase tracking-[0.14em] text-muted/60">{reference.publisher}</span>
-              {reference.note && <p className="mt-1 text-xs text-muted/50">{reference.note}</p>}
+              <span className="ml-2 text-xs uppercase tracking-[0.14em] text-muted">{reference.publisher}</span>
+              {reference.note && <p className="mt-1 text-xs text-muted">{reference.note}</p>}
             </li>
           );
         })}

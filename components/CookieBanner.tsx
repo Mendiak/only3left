@@ -100,7 +100,7 @@ export function CookieBanner({
             : isES
               ? "Preferencia guardada. Tranqui, no te vamos a mentir — aunque estéticamente duela."
               : "Preference saved. Don't worry, we won't lie to you — even if it's aesthetically painful."}
-          <button onClick={() => setDismissed(true)} className="ml-3 text-muted/30 hover:text-muted">&times;</button>
+          <button onClick={() => setDismissed(true)} className="ml-3 text-muted hover:text-muted">&times;</button>
         </div>
       )}
     </div>

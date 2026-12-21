@@ -111,7 +111,7 @@ export function LikeGateExample({ locale = "en" }: { locale?: Locale }) {
               >
                 {shareLabels[shareStep]}
               </button>
-              <p className="text-center text-[10px] text-muted/50">
+              <p className="text-center text-[10px] text-muted">
                 {tx(locale, `Gate step ${shareStep + 1} of 3`, `Paso ${shareStep + 1} de 3 del muro`)}
               </p>
             </div>
@@ -227,7 +227,7 @@ export function ConfirmshamingExample({ locale = "en" }: { locale?: Locale }) {
             <p className="animate-in text-sm font-semibold text-red-400">{tx(locale, "Fine. Pay full price.", "Vale. Paga el precio completo.")}</p>
           )}
           {mode > 0 && mode < 3 && (
-            <p className="text-[10px] text-muted/40">
+            <p className="text-[10px] text-muted">
               {tx(locale, `Shame counter: ${mode}/3 — each click gets worse`, `Contador de vergüenza: ${mode}/3 — cada clic empeora`)}
             </p>
           )}
@@ -293,7 +293,7 @@ export function PrivacyZuckeringExample({ locale = "en" }: { locale?: Locale }) 
                   </span>
                   {permission.label}
                 </span>
-                <span className={`text-[10px] font-semibold uppercase tracking-wider ${permission.value ? "text-accent" : "text-muted/60"}`}>
+                <span className={`text-[10px] font-semibold uppercase tracking-wider ${permission.value ? "text-accent" : "text-muted"}`}>
                   {permission.value ? (locale === "es" ? "Activado" : "On") : locale === "es" ? "Desactivado" : "Off"}
                 </span>
               </button>
@@ -316,7 +316,7 @@ export function PrivacyZuckeringExample({ locale = "en" }: { locale?: Locale }) 
                     ? "También recopilamos tu ID de publicidad y lo compartimos con 142 socios para personalizar anuncios."
                     : "We also collect your ad ID and share it with 142 partners to personalise ads."}
                 </p>
-                <p className="text-muted/60">
+                <p className="text-muted">
                   {locale === "es"
                     ? "Ya vienen activados por comodidad. Puedes desactivarlos… si te acuerdas."
                     : "They come pre-enabled for convenience. You can switch them off… if you remember."}
@@ -348,7 +348,7 @@ export function PrivacyZuckeringExample({ locale = "en" }: { locale?: Locale }) 
               setFromSkip(true);
               setStep("warning");
             }}
-            className={`w-full py-2 text-sm text-muted/60 transition hover:text-muted ${focusRing}`}
+            className={`w-full py-2 text-sm text-muted transition hover:text-muted ${focusRing}`}
           >
             {locale === "es" ? "Saltar" : "Skip"}
           </button>
@@ -376,7 +376,7 @@ export function PrivacyZuckeringExample({ locale = "en" }: { locale?: Locale }) 
           <button
             type="button"
             onClick={() => setStep("done")}
-            className={`text-sm text-muted/50 underline underline-offset-4 transition hover:text-muted ${focusRing}`}
+            className={`text-sm text-muted underline underline-offset-4 transition hover:text-muted ${focusRing}`}
           >
             {locale === "es" ? "No, prefiero estar solo" : "No, I prefer being alone"}
           </button>
@@ -493,7 +493,7 @@ export function SocialProofInflationExample({ locale = "en" }: { locale?: Locale
                 <span>{name}</span>
               </div>
             ))}
-            <p className="col-span-full text-[9px] text-muted/40">
+            <p className="col-span-full text-[9px] text-muted">
               {tx(locale, "Names generated for illustration", "Nombres generados para ilustración")}
             </p>
           </div>
@@ -578,13 +578,13 @@ export function VisualHierarchyExample({ locale = "en" }: { locale?: Locale }) {
               onBlur={() => setFocused(false)}
               onClick={() => setMode("rejected")}
               style={{ ...dodgeStyles[dodges], fontSize: "9px", lineHeight: "1" }}
-              className={`px-2 py-1 text-muted/40 transition-transform duration-200 hover:text-muted ${focusRing}`}
+              className={`px-2 py-1 text-muted transition-transform duration-200 hover:text-muted ${focusRing}`}
             >
               {locale === "es" ? "Rechazar rastreo no esencial" : "Reject non-essential tracking"}
             </button>
           </div>
           {dodges > 0 && (
-            <p className="text-center text-[10px] text-muted/40" aria-live="polite">
+            <p className="text-center text-[10px] text-muted" aria-live="polite">
               {tx(locale, `The tiny button dodged ${dodges}/2 — hover again or use Tab`, `El botón diminuto esquivó ${dodges}/2 — pasa el ratón o usa Tab`)}
             </p>
           )}
@@ -716,11 +716,11 @@ export function CookieLabyrinthExample({ locale = "en" }: { locale?: Locale }) {
             : "Sharing data with 287 partners. Thanks for your trust."}
         </p>
         {clicks > 1 && (
-          <p className="mt-2 text-xs text-muted/60">
+          <p className="mt-2 text-xs text-muted">
             {tx(locale, "You could have done that in 1 click.", "Podrías haberlo hecho en 1 clic.")}
           </p>
         )}
-        <p className="mt-3 text-[11px] text-muted/50">
+        <p className="mt-3 text-[11px] text-muted">
           {tx(
             locale,
             `1 click to accept · ${minRejectClicks} clicks to reject`,
@@ -747,7 +747,7 @@ export function CookieLabyrinthExample({ locale = "en" }: { locale?: Locale }) {
             ? `Lo lograste. Solo costó ${clicks} ${clickWord(clicks)} y cuatro pantallas de culpa.`
             : `You made it. It only took ${clicks} ${clickWord(clicks)} and four guilt screens.`}
         </p>
-        <p className="mt-3 text-[11px] text-muted/50">
+        <p className="mt-3 text-[11px] text-muted">
           {tx(
             locale,
             `1 click to accept · ${minRejectClicks} clicks to reject`,
@@ -769,7 +769,7 @@ export function CookieLabyrinthExample({ locale = "en" }: { locale?: Locale }) {
     <div className="border border-white/10 bg-[#101010] p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="text-xs text-muted">{locale === "es" ? "Configuración de privacidad" : "Privacy settings"}</p>
-        <div className="flex items-center gap-3 text-[10px] text-muted/50">
+        <div className="flex items-center gap-3 text-[10px] text-muted">
           <span aria-live="polite">
             {locale === "es" ? `Clics: ${clicks}` : `Clicks: ${clicks}`}
           </span>
@@ -792,7 +792,7 @@ export function CookieLabyrinthExample({ locale = "en" }: { locale?: Locale }) {
           {steps[step].accept}
         </Button>
       </div>
-      <p className="mt-4 text-[10px] text-muted/30">
+      <p className="mt-4 text-[10px] text-muted">
         {locale === "es"
           ? "Su privacidad es importante para nosotros (pero no tanto)"
           : "Your privacy matters to us (but not that much)"}
@@ -892,7 +892,7 @@ export function TrickQuestionsExample({ locale = "en" }: { locale?: Locale }) {
                 </li>
               ))}
             </ul>
-            <p className="text-muted/60">
+            <p className="text-muted">
               {locale === "es"
                 ? "Las casillas con doble negación hacen que marcar cuente como aceptar."
                 : "Double-negative boxes make ticking count as opting in."}
@@ -1008,7 +1008,7 @@ export function MisdirectionExample({ locale = "en" }: { locale?: Locale }) {
             {revealedFees < fees.length ? (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs text-muted/60">
+                  <p className="text-xs text-muted">
                     {locale === "es"
                       ? `Aplicando cargos... (${revealedFees}/${fees.length})`
                       : `Applying charges... (${revealedFees}/${fees.length})`}
@@ -1016,7 +1016,7 @@ export function MisdirectionExample({ locale = "en" }: { locale?: Locale }) {
                   <DemoPauseButton paused={paused} onToggle={() => setPaused((v) => !v)} locale={locale} />
                 </div>
                 {reducedMotion && (
-                  <p className="text-[10px] text-muted/50">
+                  <p className="text-[10px] text-muted">
                     {tx(locale, "Reduced motion: auto-reveal is off. Reveal the fees yourself.", "Movimiento reducido: la revelación automática está desactivada. Muéstralas tú.")}
                   </p>
                 )}
@@ -1029,7 +1029,7 @@ export function MisdirectionExample({ locale = "en" }: { locale?: Locale }) {
                 </button>
               </div>
             ) : (
-              <p className="text-xs text-muted/50" aria-live="polite">
+              <p className="text-xs text-muted" aria-live="polite">
                 {locale === "es" ? "Calculando total final..." : "Calculating final total..."}
               </p>
             )}
@@ -1122,7 +1122,7 @@ export function PermissionPrimingExample({ locale = "en" }: { locale?: Locale })
               setGranted("none");
               setStep("done");
             }}
-            className={`text-sm text-muted/60 underline underline-offset-4 transition hover:text-muted ${focusRing}`}
+            className={`text-sm text-muted underline underline-offset-4 transition hover:text-muted ${focusRing}`}
           >
             {locale === "es" ? "Aceptar el riesgo" : "Accept the risk"}
           </button>
@@ -1131,7 +1131,7 @@ export function PermissionPrimingExample({ locale = "en" }: { locale?: Locale })
 
       {step === "real" && (
         <div className="space-y-4 p-5" role="dialog" aria-label={locale === "es" ? "Solicitud de permisos" : "Permission request"}>
-          <p className="text-center text-[10px] uppercase tracking-[0.18em] text-muted/50">
+          <p className="text-center text-[10px] uppercase tracking-[0.18em] text-muted">
             {locale === "es" ? "Permiso del sistema" : "System permission"}
           </p>
           <p className="text-xl font-black">
@@ -1166,7 +1166,7 @@ export function PermissionPrimingExample({ locale = "en" }: { locale?: Locale })
           >
             {locale === "es" ? "No permitir" : "Don't allow"}
           </button>
-          <p className="text-center text-[10px] text-muted/40">
+          <p className="text-center text-[10px] text-muted">
             {locale === "es" ? "La petición pequeña era solo el calentamiento." : "The small ask was just the warm-up."}
           </p>
         </div>
@@ -1306,7 +1306,7 @@ export function FakeActivityExample({ locale = "en" }: { locale?: Locale }) {
                   ? `${selected.name} ${selected.action} hace ${selected.time}`
                   : `${selected.name} ${selected.action} ${selected.time} ago`}
               </p>
-              <p className="text-[10px] text-muted/40">
+              <p className="text-[10px] text-muted">
                 {tx(locale, "Public profile shown — actually another generated name", "Perfil público mostrado — en realidad otro nombre generado")}
               </p>
               <button
@@ -1336,7 +1336,7 @@ export function FakeActivityExample({ locale = "en" }: { locale?: Locale }) {
                       <span className="font-semibold text-paper">{t.name}</span> {t.action}
                     </span>
                   </span>
-                  <span className="text-[10px] text-muted/30">{t.time}</span>
+                  <span className="text-[10px] text-muted">{t.time}</span>
                 </button>
               ))}
             </div>
@@ -1344,7 +1344,7 @@ export function FakeActivityExample({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         {!reserved && toasts.length === 0 && (
-          <p className="text-xs text-muted/40">
+          <p className="text-xs text-muted">
             {locale === "es" ? "Esperando actividad (generada)…" : "Waiting for (generated) activity…"}
           </p>
         )}
@@ -1354,7 +1354,7 @@ export function FakeActivityExample({ locale = "en" }: { locale?: Locale }) {
             <Button full type="button" className={focusRing} onClick={() => { setSelected(null); setReserved(true); setViewers(4); setToasts([]); }}>
               {locale === "es" ? "Reservar ahora" : "Reserve now"}
             </Button>
-            <div className="flex items-center justify-between gap-2 text-[10px] text-muted/40">
+            <div className="flex items-center justify-between gap-2 text-[10px] text-muted">
               <span>{locale === "es" ? "Actividad «en tiempo real»" : "“Real-time” activity"}</span>
               <DemoPauseButton paused={paused} onToggle={() => setPaused((v) => !v)} locale={locale} />
             </div>
@@ -1456,7 +1456,7 @@ export function FriendSpamExample({ locale = "en" }: { locale?: Locale }) {
           <p className="text-sm text-muted">
             {locale === "es" ? `Enviadas a ${sentCount} contactos.` : `Sent to ${sentCount} contacts.`}
           </p>
-          <p className="text-xs text-muted/60">
+          <p className="text-xs text-muted">
             {locale === "es"
               ? "3 contactos que no habías seleccionado se añadieron durante el envío."
               : "3 contacts you hadn't selected were added during sending."}
@@ -1490,7 +1490,7 @@ export function FriendSpamExample({ locale = "en" }: { locale?: Locale }) {
               onClick={() => toggle(i)}
               className={`flex w-full items-center gap-3 border bg-ink p-3 text-left text-sm transition disabled:cursor-not-allowed ${
                 sending ? "border-white/5 opacity-50" : "border-white/10 hover:border-accent/30"
-              } ${selected[i] ? "text-paper" : "text-muted/40"} ${focusRing}`}
+              } ${selected[i] ? "text-paper" : "text-muted"} ${focusRing}`}
             >
               <span
                 aria-hidden="true"
@@ -1502,7 +1502,7 @@ export function FriendSpamExample({ locale = "en" }: { locale?: Locale }) {
               </span>
               <span>{name}</span>
               {!initialSelected[i] && selected[i] && !sending && (
-                <span className="ml-auto text-[9px] text-muted/40">{locale === "es" ? "detectado" : "detected"}</span>
+                <span className="ml-auto text-[9px] text-muted">{locale === "es" ? "detectado" : "detected"}</span>
               )}
               {!initialSelected[i] && sending && selected[i] && (
                 <span className="ml-auto text-[9px] text-red-400/80">{locale === "es" ? "añadido" : "auto-added"}</span>
@@ -1608,7 +1608,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-xs text-muted/40">
+              <span className="shrink-0 text-xs text-muted">
                 {locale === "es" ? "Anuncio" : "Ad"} {i + 1}/3
               </span>
             </span>
@@ -1651,7 +1651,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
         >
           <span className="flex items-start justify-between gap-2">
             <span className="text-sm font-black text-accent">{locale === "es" ? "GloShield Pro — 39,99€" : "GloShield Pro — $39.99"}</span>
-            <span className={`shrink-0 text-[9px] font-semibold uppercase tracking-widest ${spotted[0] ? "text-red-400" : "text-muted/50"}`}>
+            <span className={`shrink-0 text-[9px] font-semibold uppercase tracking-widest ${spotted[0] ? "text-red-400" : "text-muted"}`}>
               {spotted[0] ? (locale === "es" ? "Detectado ✓" : "Spotted ✓") : locale === "es" ? "Tocar para marcar" : "Tap to flag"}
             </span>
           </span>
@@ -1669,7 +1669,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
 
         {/* Disguised ad 3: "You might also like" */}
         <div className="border border-white/10 bg-ink p-4">
-          <p className="text-[10px] uppercase tracking-widest text-muted/40">
+          <p className="text-[10px] uppercase tracking-widest text-muted">
             {locale === "es" ? "También te puede interesar" : "You might also like"}
           </p>
           <button
@@ -1692,7 +1692,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
               {spotted[1] ? (locale === "es" ? "Detectado" : "Spotted") : locale === "es" ? "Ver →" : "See →"}
             </span>
           </button>
-          <p className="mt-1 text-[9px] uppercase tracking-widest text-muted/20">
+          <p className="mt-1 text-[9px] uppercase tracking-widest text-muted">
             {locale === "es" ? "Enlace patrocinado" : "Sponsored link"}
           </p>
         </div>
@@ -1737,7 +1737,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
           <div className="min-w-0 flex-1">
             <p className="text-sm text-muted">{item.title}</p>
             {item.spotted !== null && (
-              <p className={`text-[10px] ${item.spotted ? "text-red-400" : "text-muted/40"}`}>
+              <p className={`text-[10px] ${item.spotted ? "text-red-400" : "text-muted"}`}>
                 {item.spotted
                   ? locale === "es"
                     ? "Lo detectaste en el artículo"
@@ -1750,7 +1750,7 @@ export function DisguisedAdsExample({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
       ))}
-      <p className="text-xs text-muted/50">
+      <p className="text-xs text-muted">
         {locale === "es" ? "3 anuncios camuflados en una sola página." : "3 camouflaged ads on a single page."}
       </p>
       <button
@@ -1788,7 +1788,7 @@ export function ReviewGatingExample({ locale = "en" }: { locale?: Locale }) {
                 ? `Tu reseña de ${rating}★ ya es visible para todos.`
                 : `Your ${rating}★ review is now visible to everyone.`}
             </p>
-            <p className="mt-3 text-xs leading-5 text-muted/70">
+            <p className="mt-3 text-xs leading-5 text-muted">
               {locale === "es"
                 ? "Ruta: valoraciones de 4–5 estrellas → página de reseña pública. Las de 1–3 estrellas nunca llegan ahí. Eso es el filtrado de reseñas."
                 : "Route: 4–5 star ratings → public review page. 1–3 star ratings never get there. That's review gating."}
@@ -1804,7 +1804,7 @@ export function ReviewGatingExample({ locale = "en" }: { locale?: Locale }) {
                 ? `Tu valoración de ${rating}★ se envió a un formulario privado.`
                 : `Your ${rating}★ rating was sent to a private form.`}
             </p>
-            <p className="mt-3 text-xs leading-5 text-muted/70">
+            <p className="mt-3 text-xs leading-5 text-muted">
               {locale === "es"
                 ? "Ruta: las valoraciones de 1–3 estrellas solo reciben un formulario privado que nunca se publica. Los demás compradores no verán tu queja."
                 : "Route: 1–3 star ratings only get a private feedback form that is never published. Other shoppers will never see your complaint."}
@@ -1837,7 +1837,7 @@ export function ReviewGatingExample({ locale = "en" }: { locale?: Locale }) {
                 setRating(star);
                 setOutcome(null);
               }}
-              className={`px-1 transition hover:scale-110 ${star <= rating ? "text-accent" : "text-muted/20"} ${focusRing}`}
+              className={`px-1 transition hover:scale-110 ${star <= rating ? "text-accent" : "text-muted"} ${focusRing}`}
             >
               ★
             </button>
@@ -1908,7 +1908,7 @@ export function ReviewGatingExample({ locale = "en" }: { locale?: Locale }) {
         >
           {locale === "es" ? "Prefiero el feedback privado" : "I'd rather leave private feedback"}
         </button>
-        <p className="mt-2 text-[10px] text-muted/40">
+        <p className="mt-2 text-[10px] text-muted">
           {locale === "es" ? "Te llevará a la ruta de 2★, sin publicación." : "Takes you to the 2★ route, with no publishing."}
         </p>
       </div>
@@ -2002,7 +2002,7 @@ export function SocialCrossSellExample({ locale = "en" }: { locale?: Locale }) {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[10px] text-muted/40">
+          <p className="mt-3 text-[10px] text-muted">
             {locale === "es"
               ? `${addedCount} de ${items.length} añadido${addedCount > 1 ? "s" : ""}`
               : `${addedCount} of ${items.length} added`}
@@ -2055,7 +2055,7 @@ export function SocialCrossSellExample({ locale = "en" }: { locale?: Locale }) {
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-2 text-[10px] text-muted/40">
+        <div className="flex items-center justify-between gap-2 text-[10px] text-muted">
           <span>{locale === "es" ? "Compras de amigos «en directo»" : "“Live” friend purchases"}</span>
           <DemoPauseButton paused={paused} onToggle={() => setPaused((v) => !v)} locale={locale} />
         </div>

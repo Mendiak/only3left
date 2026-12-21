@@ -1,75 +1,86 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import type { Pattern } from "@/lib/types";
 import type { Locale } from "@/lib/i18n";
 import { localizePattern } from "@/lib/i18n";
 import { SpecimenFrame } from "./visual/Helpers";
+import { EthicalAlternativeVisual } from "./visual/EthicalAlternative";
 import { TrapRevealer } from "@/components/TrapRevealer";
-import { FakeScarcityExample, FakeScarcityEthical, CountdownResetExample, ScarcityLadderExample, DecoyPricingExample, DripPricingExample, ComparisonPreventionExample, FakeDiscountExample, AnchoredBundlingExample, BaitAndSwitchExample, DefaultBiasExample, PreselectedOptionsExample, SneakIntoBasketExample, FrequentlyBoughtTogetherExample } from "./visual/UrgencyPricing";
-import { RoachMotelExample, HiddenCancellationExample, ForcedContinuityExample, NegativeOptionBillingExample, ForcedRegistrationExample, AutoplayTrapExample, LoyaltyLockInExample } from "./visual/SubscriptionInterface";
-import { LikeGateExample, ConfirmshamingExample, PrivacyZuckeringExample, SocialProofInflationExample, VisualHierarchyExample, CookieLabyrinthExample, TrickQuestionsExample, MisdirectionExample, PermissionPrimingExample, FakeActivityExample, FriendSpamExample, DisguisedAdsExample, ReviewGatingExample, SocialCrossSellExample } from "./visual/PrivacySocial";
-import { ValidationLoopExample, ReactionPressureExample, HardToCloseExample, HardToCloseEthical, LiveActivityExample, NotificationAddictionExample, NaggingExample, StreakPressureExample, PaywallTeaseExample, InfiniteScrollFeed } from "./visual/AttentionGamification";
-import { AiAuthorityWashingExample, SurveyToSalesFunnelExample, VisualObstructionExample, VisualObstructionEthical } from "./visual/TrustMobile";
+
+type VisualComponent = ComponentType<{ locale: Locale }>;
+type VisualModule = Record<string, VisualComponent>;
+type VisualModuleKey = "urgency" | "subscription" | "privacy" | "attention" | "trust";
+type VisualEntry = { module: VisualModuleKey; name: string };
+
+// Lazy module chunks: each pattern page only downloads the visual family it
+// actually renders instead of every interactive specimen on the site.
+const moduleLoaders: Record<VisualModuleKey, () => Promise<VisualModule>> = {
+  urgency: () => import("./visual/UrgencyPricing").then((m) => m as unknown as VisualModule),
+  subscription: () => import("./visual/SubscriptionInterface").then((m) => m as unknown as VisualModule),
+  privacy: () => import("./visual/PrivacySocial").then((m) => m as unknown as VisualModule),
+  attention: () => import("./visual/AttentionGamification").then((m) => m as unknown as VisualModule),
+  trust: () => import("./visual/TrustMobile").then((m) => m as unknown as VisualModule),
+};
 
 type PatternVisualExampleProps = {
   pattern: Pattern;
   locale?: Locale;
 };
 
-const visualExamples: Record<string, (locale: Locale) => ReactNode> = {
-  "fake-scarcity": (locale) => <FakeScarcityExample locale={locale} />,
-  "countdown-reset": (locale) => <CountdownResetExample locale={locale} />,
-  confirmshaming: (locale) => <ConfirmshamingExample locale={locale} />,
-  "roach-motel": (locale) => <RoachMotelExample locale={locale} />,
-  "decoy-pricing": (locale) => <DecoyPricingExample locale={locale} />,
-  "hidden-cancellation": (locale) => <HiddenCancellationExample locale={locale} />,
-  "forced-continuity": (locale) => <ForcedContinuityExample locale={locale} />,
-  "privacy-zuckering": (locale) => <PrivacyZuckeringExample locale={locale} />,
-  "social-proof-inflation": (locale) => <SocialProofInflationExample locale={locale} />,
-  "visual-hierarchy-manipulation": (locale) => <VisualHierarchyExample locale={locale} />,
-  "cookie-labyrinth": (locale) => <CookieLabyrinthExample locale={locale} />,
-  "infinite-scroll": (locale) => <InfiniteScrollFeed locale={locale} />,
-  "notification-addiction": (locale) => <NotificationAddictionExample locale={locale} />,
-  "default-bias": (locale) => <DefaultBiasExample locale={locale} />,
-  "preselected-options": (locale) => <PreselectedOptionsExample locale={locale} />,
-  "drip-pricing": (locale) => <DripPricingExample locale={locale} />,
-  "sneak-into-basket": (locale) => <SneakIntoBasketExample locale={locale} />,
-  "bait-and-switch": (locale) => <BaitAndSwitchExample locale={locale} />,
-  "disguised-ads": (locale) => <DisguisedAdsExample locale={locale} />,
-  nagging: (locale) => <NaggingExample locale={locale} />,
-  "trick-questions": (locale) => <TrickQuestionsExample locale={locale} />,
-  misdirection: (locale) => <MisdirectionExample locale={locale} />,
-  "comparison-prevention": (locale) => <ComparisonPreventionExample locale={locale} />,
-  "fake-discount": (locale) => <FakeDiscountExample locale={locale} />,
-  "fake-activity": (locale) => <FakeActivityExample locale={locale} />,
-  "friend-spam": (locale) => <FriendSpamExample locale={locale} />,
-  "permission-priming": (locale) => <PermissionPrimingExample locale={locale} />,
-  "forced-registration": (locale) => <ForcedRegistrationExample locale={locale} />,
-  "autoplay-trap": (locale) => <AutoplayTrapExample locale={locale} />,
-  "streak-pressure": (locale) => <StreakPressureExample locale={locale} />,
-  "paywall-tease": (locale) => <PaywallTeaseExample locale={locale} />,
-  "anchored-bundling": (locale) => <AnchoredBundlingExample locale={locale} />,
-  "review-gating": (locale) => <ReviewGatingExample locale={locale} />,
-  "loyalty-lock-in": (locale) => <LoyaltyLockInExample locale={locale} />,
-  "scarcity-ladder": (locale) => <ScarcityLadderExample locale={locale} />,
-  "ai-authority-washing": (locale) => <AiAuthorityWashingExample locale={locale} />,
-  "negative-option-billing": (locale) => <NegativeOptionBillingExample locale={locale} />,
-  "survey-to-sales-funnel": (locale) => <SurveyToSalesFunnelExample locale={locale} />,
-  "visual-obstruction": (locale) => <VisualObstructionExample locale={locale} />,
-  "like-gating": (locale) => <LikeGateExample locale={locale} />,
-  "validation-loop": (locale) => <ValidationLoopExample locale={locale} />,
-  "reaction-pressure": (locale) => <ReactionPressureExample locale={locale} />,
-  "hard-to-close": (locale) => <HardToCloseExample locale={locale} />,
-  "live-activity-indicator": (locale) => <LiveActivityExample locale={locale} />,
-  "social-cross-sell": (locale) => <SocialCrossSellExample locale={locale} />,
-  "frequently-bought-together": (locale) => <FrequentlyBoughtTogetherExample locale={locale} />,
+const visualExamples: Record<string, VisualEntry> = {
+  "fake-scarcity": { module: "urgency", name: "FakeScarcityExample" },
+  "countdown-reset": { module: "urgency", name: "CountdownResetExample" },
+  confirmshaming: { module: "privacy", name: "ConfirmshamingExample" },
+  "roach-motel": { module: "subscription", name: "RoachMotelExample" },
+  "decoy-pricing": { module: "urgency", name: "DecoyPricingExample" },
+  "hidden-cancellation": { module: "subscription", name: "HiddenCancellationExample" },
+  "forced-continuity": { module: "subscription", name: "ForcedContinuityExample" },
+  "privacy-zuckering": { module: "privacy", name: "PrivacyZuckeringExample" },
+  "social-proof-inflation": { module: "privacy", name: "SocialProofInflationExample" },
+  "visual-hierarchy-manipulation": { module: "privacy", name: "VisualHierarchyExample" },
+  "cookie-labyrinth": { module: "privacy", name: "CookieLabyrinthExample" },
+  "infinite-scroll": { module: "attention", name: "InfiniteScrollFeed" },
+  "notification-addiction": { module: "attention", name: "NotificationAddictionExample" },
+  "default-bias": { module: "urgency", name: "DefaultBiasExample" },
+  "preselected-options": { module: "urgency", name: "PreselectedOptionsExample" },
+  "drip-pricing": { module: "urgency", name: "DripPricingExample" },
+  "sneak-into-basket": { module: "urgency", name: "SneakIntoBasketExample" },
+  "bait-and-switch": { module: "urgency", name: "BaitAndSwitchExample" },
+  "disguised-ads": { module: "privacy", name: "DisguisedAdsExample" },
+  nagging: { module: "attention", name: "NaggingExample" },
+  "trick-questions": { module: "privacy", name: "TrickQuestionsExample" },
+  misdirection: { module: "privacy", name: "MisdirectionExample" },
+  "comparison-prevention": { module: "urgency", name: "ComparisonPreventionExample" },
+  "fake-discount": { module: "urgency", name: "FakeDiscountExample" },
+  "fake-activity": { module: "privacy", name: "FakeActivityExample" },
+  "friend-spam": { module: "privacy", name: "FriendSpamExample" },
+  "permission-priming": { module: "privacy", name: "PermissionPrimingExample" },
+  "forced-registration": { module: "subscription", name: "ForcedRegistrationExample" },
+  "autoplay-trap": { module: "subscription", name: "AutoplayTrapExample" },
+  "streak-pressure": { module: "attention", name: "StreakPressureExample" },
+  "paywall-tease": { module: "attention", name: "PaywallTeaseExample" },
+  "anchored-bundling": { module: "urgency", name: "AnchoredBundlingExample" },
+  "review-gating": { module: "privacy", name: "ReviewGatingExample" },
+  "loyalty-lock-in": { module: "subscription", name: "LoyaltyLockInExample" },
+  "scarcity-ladder": { module: "urgency", name: "ScarcityLadderExample" },
+  "ai-authority-washing": { module: "trust", name: "AiAuthorityWashingExample" },
+  "negative-option-billing": { module: "subscription", name: "NegativeOptionBillingExample" },
+  "survey-to-sales-funnel": { module: "trust", name: "SurveyToSalesFunnelExample" },
+  "visual-obstruction": { module: "trust", name: "VisualObstructionExample" },
+  "like-gating": { module: "privacy", name: "LikeGateExample" },
+  "validation-loop": { module: "attention", name: "ValidationLoopExample" },
+  "reaction-pressure": { module: "attention", name: "ReactionPressureExample" },
+  "hard-to-close": { module: "attention", name: "HardToCloseExample" },
+  "live-activity-indicator": { module: "attention", name: "LiveActivityExample" },
+  "social-cross-sell": { module: "privacy", name: "SocialCrossSellExample" },
+  "frequently-bought-together": { module: "urgency", name: "FrequentlyBoughtTogetherExample" },
 };
 
-const ethicalExamples: Record<string, (locale: Locale) => ReactNode> = {
-  "fake-scarcity": (locale) => <FakeScarcityEthical locale={locale} />,
-  "hard-to-close": (locale) => <HardToCloseEthical locale={locale} />,
-  "visual-obstruction": (locale) => <VisualObstructionEthical locale={locale} />,
+const ethicalExamples: Record<string, VisualEntry> = {
+  "fake-scarcity": { module: "urgency", name: "FakeScarcityEthical" },
+  "hard-to-close": { module: "attention", name: "HardToCloseEthical" },
+  "visual-obstruction": { module: "trust", name: "VisualObstructionEthical" },
 };
 
 const specimenMinHeight: Record<string, string> = {
@@ -144,17 +155,44 @@ const specimenTitles: Record<string, Record<"en" | "es", string>> = {
 
 export function PatternVisualExample({ pattern, locale = "en" }: PatternVisualExampleProps) {
   const [showEthical, setShowEthical] = useState(false);
-  const render = visualExamples[pattern.slug];
-  const renderEthical = ethicalExamples[pattern.slug];
+  const [loadedModules, setLoadedModules] = useState<Partial<Record<VisualModuleKey, VisualModule>>>({});
+  const example = visualExamples[pattern.slug];
+  const ethical = ethicalExamples[pattern.slug];
+  const moduleKey = example?.module;
   const title = specimenTitles[pattern.slug] || { en: "Interface specimen", es: "Espécimen de interfaz" };
   const frameTitle = locale === "en" ? title.en : title.es;
   const minHeight = specimenMinHeight[pattern.slug] ?? "";
   const ethicalNote = ethicalNotes[pattern.slug];
 
-  if (!render) {
+  useEffect(() => {
+    if (!moduleKey || loadedModules[moduleKey]) return;
+    let active = true;
+    moduleLoaders[moduleKey]().then((mod) => {
+      if (active) setLoadedModules((previous) => ({ ...previous, [moduleKey]: mod }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [moduleKey, loadedModules]);
+
+  const loadedModule = moduleKey ? loadedModules[moduleKey] : undefined;
+  const Example = example && loadedModule ? loadedModule[example.name] : undefined;
+  const EthicalExample = ethical && loadedModule ? loadedModule[ethical.name] : undefined;
+
+  if (!example) {
     return (
       <SpecimenFrame title={frameTitle} locale={locale}>
         <p className="text-muted">{localizePattern(pattern, locale as Locale).summary}</p>
+      </SpecimenFrame>
+    );
+  }
+
+  if (!Example) {
+    return (
+      <SpecimenFrame title={frameTitle} locale={locale} minHeight={minHeight}>
+        <p className="text-muted">
+          {locale === "es" ? "Cargando espécimen interactivo…" : "Loading interactive specimen…"}
+        </p>
       </SpecimenFrame>
     );
   }
@@ -185,41 +223,27 @@ export function PatternVisualExample({ pattern, locale = "en" }: PatternVisualEx
       </div>
 
       {showEthical ? (
-        renderEthical ? (
-          <div className="space-y-3">
-            <SpecimenFrame title={frameTitle} locale={locale} tone="ethical" minHeight={minHeight}>
-              {renderEthical(locale)}
-            </SpecimenFrame>
-            <div className="border border-emerald-400/20 bg-emerald-400/5 p-4">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-400/80">
-                {locale === "es" ? "Misma tarea, sin presión" : "Same task, no pressure"}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-emerald-100/80">
-                {ethicalNote
-                  ? locale === "es"
-                    ? ethicalNote.es
-                    : ethicalNote.en
-                  : localizePattern(pattern, locale as Locale).ethicalAlternative}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="border border-emerald-400/30 bg-emerald-400/5 p-6">
-            <p className="text-xs uppercase tracking-[0.22em] text-emerald-400">
-              {locale === "es" ? "Alternativa ética" : "Ethical alternative"}
+        <div className="space-y-3">
+          <SpecimenFrame title={frameTitle} locale={locale} tone="ethical" minHeight={EthicalExample ? minHeight : ""}>
+            {EthicalExample ? <EthicalExample locale={locale} /> : <EthicalAlternativeVisual slug={pattern.slug} locale={locale} />}
+          </SpecimenFrame>
+          <div className="border border-emerald-400/20 bg-emerald-400/5 p-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-emerald-400/80">
+              {locale === "es" ? "Misma tarea, sin presión" : "Same task, no pressure"}
             </p>
-            <p className="mt-3 text-sm leading-7 text-emerald-100/80">{localizePattern(pattern, locale as Locale).ethicalAlternative}</p>
-            <p className="mt-4 text-[10px] text-emerald-400/60">
-              {locale === "es"
-                ? "El diseño ético prioriza la autonomía del usuario sobre la conversión."
-                : "Ethical design prioritises user autonomy over conversion."}
+            <p className="mt-2 text-sm leading-6 text-emerald-100/80">
+              {ethicalNote
+                ? locale === "es"
+                  ? ethicalNote.es
+                  : ethicalNote.en
+                : localizePattern(pattern, locale as Locale).ethicalAlternative}
             </p>
           </div>
-        )
+        </div>
       ) : (
         <TrapRevealer slug={pattern.slug} locale={locale}>
           <SpecimenFrame title={frameTitle} locale={locale} minHeight={minHeight}>
-            {render(locale)}
+            <Example locale={locale} />
           </SpecimenFrame>
         </TrapRevealer>
       )}

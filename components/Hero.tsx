@@ -14,7 +14,7 @@ export function Hero({ locale = "en" }: HeroProps) {
     <section className="relative overflow-hidden border-b border-white/10">
       <div className="absolute inset-x-0 top-16 h-px editorial-rule opacity-50" />
       <div className="mx-auto grid min-h-[72vh] max-w-6xl content-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
-        <div className="animate-fade-in-up">
+        <div>
           <div className="mb-6 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.28em] text-muted">
             <span>{copy.heroTagline}</span>
           </div>
@@ -33,10 +33,10 @@ export function Hero({ locale = "en" }: HeroProps) {
             {copy.heroText}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={localePath(locale, "/patterns")} className="bg-accent px-5 py-3 font-semibold text-ink transition-all duration-200 hover:scale-105 hover:bg-paper active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+            <Link prefetch={false} href={localePath(locale, "/patterns")} className="bg-accent px-5 py-3 font-semibold text-ink transition-all duration-200 hover:scale-105 hover:bg-paper active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
               {copy.explorePatterns}
             </Link>
-            <Link href={localePath(locale, "/random")} className="border border-white/20 px-5 py-3 font-semibold text-paper transition-all duration-200 hover:scale-105 hover:border-accent hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+            <Link prefetch={false} href={localePath(locale, "/random")} className="border border-white/20 px-5 py-3 font-semibold text-paper transition-all duration-200 hover:scale-105 hover:border-accent hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
               {copy.randomManipulation}
             </Link>
           </div>

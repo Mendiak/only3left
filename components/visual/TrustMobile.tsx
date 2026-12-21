@@ -259,7 +259,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
                   }`}
                 >
                   <span className="text-sm text-paper">{opt.label}</span>
-                  <span aria-hidden="true" className="text-xs text-muted/30">
+                  <span aria-hidden="true" className="text-xs text-muted">
                     {active ? "✓" : "→"}
                   </span>
                 </button>
@@ -271,7 +271,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
               <button
                 type="button"
                 onClick={back}
-                className="text-xs text-muted/50 transition hover:text-muted focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+                className="text-xs text-muted transition hover:text-muted focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
               >
                 ← {tx(locale, "Back", "Atrás")}
               </button>
@@ -304,7 +304,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
         <Badge tone="neutral">{tx(locale, "Personalized result", "Resultado personalizado")}</Badge>
         <p className="text-2xl font-black">{product.name}</p>
         <p className="text-sm text-muted">{product.desc}</p>
-        <p className="text-xs text-muted/30">
+        <p className="text-xs text-muted">
           {tx(locale, "Based on your unique answers", "Basado en tus respuestas únicas")}
         </p>
         <div className="border border-accent/40 bg-accent/10 p-4 text-center">
@@ -340,7 +340,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
         </button>
         {showAnswers && (
           <div id={answersPanelId} className="space-y-2 border border-white/10 bg-ink p-3 text-xs">
-            <p className="uppercase tracking-[0.12em] text-muted/60">{tx(locale, "Your answers", "Tus respuestas")}</p>
+            <p className="uppercase tracking-[0.12em] text-muted">{tx(locale, "Your answers", "Tus respuestas")}</p>
             <ul className="space-y-1">
               {questions.map((item, i) => (
                 <li key={i} className="flex justify-between gap-2">
@@ -359,7 +359,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
           </div>
         )}
 
-        <p className="text-[10px] leading-4 text-muted/60">
+        <p className="text-[10px] leading-4 text-muted">
           {tx(
             locale,
             "Verify with different answers: the result will still be Premium Derm.",
@@ -368,7 +368,7 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
         </p>
 
         {answers[2] < 2 && (
-          <p className="text-center text-[10px] text-muted/20">
+          <p className="text-center text-[10px] text-muted">
             {locale === "es" ? "💡 Los usuarios que eligen 100€+ ahorran 40€." : "💡 Users who choose 100€+ save 40€."}
           </p>
         )}
@@ -508,7 +508,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
             className={`mt-auto w-full py-3 text-sm font-black transition focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent ${
               layer >= 4
                 ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
-                : "cursor-not-allowed text-muted/40"
+                : "cursor-not-allowed text-muted"
             }`}
           >
             {tx(locale, "Cancel subscription", "Cancelar suscripción")}
@@ -608,14 +608,14 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
                       style={{ width: `${(1 - visibleCountdown / 5) * 100}%` }}
                     />
                   </div>
-                  <p className="text-xs text-muted/70">
+                  <p className="text-xs text-muted">
                     {locale === "es" ? `Espera ${visibleCountdown}s...` : `Wait ${visibleCountdown}s...`}
                   </p>
                   {visibleCountdown <= 0 && (
                     <button
                       type="button"
                       onClick={nextLayer}
-                      className="text-[10px] text-muted/70 underline underline-offset-2 transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+                      className="text-[10px] text-muted underline underline-offset-2 transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
                     >
                       {tx(locale, "Continue anyway", "Continuar igual")}
                     </button>
@@ -730,7 +730,7 @@ export function VisualObstructionEthical({ locale = "en" }: { locale?: Locale })
               <p className="mt-3 inline-flex w-fit border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-xs font-bold text-emerald-300">
                 {tx(locale, "Cancelled in 2 taps", "Cancelado en 2 toques")}
               </p>
-              <p className="mt-1 text-[10px] leading-4 text-muted/70">
+              <p className="mt-1 text-[10px] leading-4 text-muted">
                 {tx(
                   locale,
                   "Compare: the dark pattern needed 4 obstruction layers.",

@@ -66,7 +66,7 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
   const calloutId = (key: TrapKey) => `${baseId}-callout-${key}`;
 
   return (
-    <figure className="relative self-center border border-white/10 bg-surface shadow-2xl shadow-black/40 animate-scale-in">
+    <figure className="relative self-center border border-white/10 bg-surface shadow-2xl shadow-black/40">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
         <span className="text-xs uppercase tracking-[0.28em] text-accent">{copy.specimenLabel}</span>
         <button
@@ -88,7 +88,9 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
           src={photos.hotel}
           alt={copy.specimenPhotoAlt}
           fill
-          priority
+          loading="eager"
+          preload
+          fetchPriority="high"
           sizes="(min-width: 1024px) 480px, 100vw"
           className="object-cover"
         />

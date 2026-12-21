@@ -514,7 +514,7 @@ export function HardToCloseExample({ locale = "en" }: { locale?: Locale }) {
           type="button"
           onClick={() => setShowHint((value) => !value)}
           aria-pressed={showHint}
-          className={`text-[10px] uppercase tracking-[0.12em] text-muted/70 underline underline-offset-2 transition hover:text-paper ${FOCUS}`}
+          className={`text-[10px] uppercase tracking-[0.12em] text-muted underline underline-offset-2 transition hover:text-paper ${FOCUS}`}
         >
           {showHint ? tx(locale, "Hide target", "Ocultar objetivo") : tx(locale, "Show target", "Mostrar objetivo")}
         </button>
@@ -641,7 +641,7 @@ export function HardToCloseEthical({ locale = "en" }: { locale?: Locale }) {
         >
           {tx(locale, "No thanks", "No, gracias")}
         </button>
-        <p className="mt-3 text-[10px] leading-4 text-muted/60">
+        <p className="mt-3 text-[10px] leading-4 text-muted">
           {tx(
             locale,
             "Close with the 44×44 button, Escape or by clicking outside.",
@@ -985,19 +985,19 @@ export function NotificationAddictionExample({ locale = "en" }: { locale?: Local
                   )}
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-muted">{n.msg}</span>
-                <span className="mt-0.5 block text-[9px] text-muted/40">
+                <span className="mt-0.5 block text-[9px] text-muted">
                   {locale === "es" ? `hace ${n.minutes}m` : `${n.minutes}m ago`}
                 </span>
               </span>
             </button>
           ))}
           <div className="p-4 text-center">
-            <p className="text-[9px] text-muted/40">
+            <p className="text-[9px] text-muted">
               {tx(locale, "More notifications on scroll...", "Más notificaciones al bajar...")}
             </p>
           </div>
         </div>
-        <div className="border-t border-white/10 bg-ink p-2 text-center text-[9px] text-muted/40">
+        <div className="border-t border-white/10 bg-ink p-2 text-center text-[9px] text-muted">
           {tx(locale, "Cleared", "Eliminadas")}: {totalCleared}
         </div>
       </PhoneShell>
@@ -1067,7 +1067,7 @@ export function NotificationAddictionExample({ locale = "en" }: { locale?: Local
       <p aria-live="polite" className="min-h-8 px-4 pb-1 text-center text-[11px] leading-4 text-accent">
         {toast}
       </p>
-      <p className="pb-3 text-center text-[9px] text-muted/40">
+      <p className="pb-3 text-center text-[9px] text-muted">
         {tx(locale, "Tap a badged app → infinite feed", "Toca una app con insignia → feed infinito")}
       </p>
     </PhoneShell>
@@ -1233,7 +1233,7 @@ export function NaggingExample({ locale = "en" }: { locale?: Locale }) {
                   !
                 </span>
                 <span className="block min-w-0">
-                  <span className="block text-[9px] uppercase tracking-[0.14em] text-muted/60">
+                  <span className="block text-[9px] uppercase tracking-[0.14em] text-muted">
                     {tx(locale, "System notification", "Notificación del sistema")} · {tx(locale, "now", "ahora")}
                   </span>
                   <span className="block text-[11px] leading-4 text-paper">{nagMessages[idx]}</span>
@@ -1241,7 +1241,7 @@ export function NaggingExample({ locale = "en" }: { locale?: Locale }) {
               </div>
             ))}
             {shown.length === 0 && (
-              <p className="py-4 text-center text-[10px] text-muted/50">{tx(locale, "Incoming…", "Entrando…")}</p>
+              <p className="py-4 text-center text-[10px] text-muted">{tx(locale, "Incoming…", "Entrando…")}</p>
             )}
           </div>
           <p className="text-center text-[10px] text-muted">
@@ -1400,7 +1400,7 @@ export function StreakPressureExample({ locale = "en" }: { locale?: Locale }) {
             <button
               type="button"
               onClick={startOver}
-              className={`block w-full text-[10px] uppercase tracking-[0.12em] text-muted/70 underline underline-offset-2 transition hover:text-paper ${FOCUS}`}
+              className={`block w-full text-[10px] uppercase tracking-[0.12em] text-muted underline underline-offset-2 transition hover:text-paper ${FOCUS}`}
             >
               {tx(locale, "Reset demo", "Reiniciar demo")}
             </button>
@@ -1624,7 +1624,7 @@ export function PaywallTeaseExample({ locale = "en" }: { locale?: Locale }) {
             )}
             {stage === "blocked" ? (
               <>
-                <div className="flex items-center justify-center gap-2 text-xs text-muted/40">
+                <div className="flex items-center justify-center gap-2 text-xs text-muted">
                   <span aria-hidden="true">⏱</span>
                   <span aria-live="polite">
                     {tx(locale, "Free access in", "Acceso gratuito en")} {countdown}s
@@ -1643,7 +1643,7 @@ export function PaywallTeaseExample({ locale = "en" }: { locale?: Locale }) {
                       )}
                 </Button>
                 {previewClicks < 3 && (
-                  <p className="text-center text-[9px] text-muted/40">
+                  <p className="text-center text-[9px] text-muted">
                     {tx(locale, "Or wait for the counter (it resets)", "O espera a que termine el contador (se reinicia)")}
                   </p>
                 )}
@@ -1660,7 +1660,7 @@ export function PaywallTeaseExample({ locale = "en" }: { locale?: Locale }) {
                 <Button type="button" full onClick={subscribe} className={FOCUS}>
                   {tx(locale, "Subscribe 3.99€/mo", "Suscríbete 3,99 €/mes")}
                 </Button>
-                <p className="text-center text-[9px] text-muted/40">
+                <p className="text-center text-[9px] text-muted">
                   {tx(locale, "Or wait for the counter (it resets again)", "O espera a que termine el contador (se reinicia otra vez)")}
                 </p>
               </>
@@ -1680,7 +1680,7 @@ export function PaywallTeaseExample({ locale = "en" }: { locale?: Locale }) {
                 "El producto número uno cuesta 3,99 €/mes y ofrece cifrado de extremo a extremo...",
               )}
             </p>
-            <p className="text-[10px] text-muted/40">
+            <p className="text-[10px] text-muted">
               {prefersReduced
                 ? tx(
                     locale,

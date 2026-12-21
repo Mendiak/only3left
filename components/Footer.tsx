@@ -28,6 +28,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
+            prefetch={false}
             href={locale === "es" ? "/es/dark-patterns" : "/dark-patterns"}
             className="underline underline-offset-2 hover:text-white"
           >
