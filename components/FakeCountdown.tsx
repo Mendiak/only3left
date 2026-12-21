@@ -5,33 +5,30 @@ import type { Locale } from "@/lib/i18n";
 
 const copy = {
   en: {
-    label: "FakeCountdown",
+    label: "Fake countdown",
     title: "Limited offer timer",
     expiresIn: "Offer expires in",
     nothingHappened: "Nothing happened.",
-    pattern: "Pattern: Fake Urgency.",
+    pattern: "Pattern: Countdown Reset.",
     description: "A deadline appears, confidence quietly leaves the room.",
   },
   es: {
-    label: "FakeCountdown",
+    label: "Contador falso",
     title: "Temporizador de oferta",
     expiresIn: "La oferta expira en",
     nothingHappened: "No ha pasado nada.",
-    pattern: "Patrón: Urgencia falsa.",
+    pattern: "Patrón: Cuenta atrás que se reinicia.",
     description: "Aparece una fecha límite y la confianza abandona la sala en silencio.",
   },
 };
 
 export function FakeCountdown({ locale = "en" }: { locale?: Locale }) {
   const [seconds, setSeconds] = useState(12);
-  const [expired, setExpired] = useState(false);
+  const expired = seconds === 0;
   const t = copy[locale];
 
   useEffect(() => {
-    if (seconds === 0) {
-      setExpired(true);
-      return;
-    }
+    if (seconds === 0) return;
 
     const timer = window.setTimeout(() => setSeconds((value) => value - 1), 1000);
     return () => window.clearTimeout(timer);

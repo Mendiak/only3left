@@ -3,13 +3,20 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRecentPatterns, addRecentPattern, type RecentPattern } from "@/hooks/useRecentPatterns";
+import { trackEvent } from "@/lib/analytics";
 
 export function PatternViewTracker({ pattern, locale = "en" }: { pattern: RecentPattern; locale?: string }) {
   const recent = useRecentPatterns();
+  const { slug, title, category } = pattern;
 
   useEffect(() => {
-    addRecentPattern(pattern);
-  }, [pattern.slug]);
+    addRecentPattern({ slug, title, category });
+    trackEvent("pattern_view", {
+      pattern_slug: slug,
+      pattern_category: category,
+      locale,
+    });
+  }, [slug, title, category, locale]);
 
   if (recent.length <= 1) return null;
 

@@ -22,6 +22,8 @@ type PatternPageProps = {
   }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   // Static params keep pattern pages fast while content remains plain local data.
   return patterns.map((pattern) => ({ slug: pattern.slug }));

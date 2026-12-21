@@ -21,7 +21,7 @@ type Toast = {
 
 const STORAGE_KEY = "only3left-darktoast-shown";
 
-function makeToast(locale: string): Toast {
+function makeToast(): Toast {
   const types: Toast["type"][] = ["prize", "urgency", "confirmshaming", "fake-notif", "hard-close"];
   return {
     id: crypto.randomUUID?.() ?? Math.random().toString(36),
@@ -193,7 +193,10 @@ function Message({
             {isES ? "Tu batería está al 5%. Conecta ahora." : "Your battery is at 5%. Plug in now."}
           </p>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-red-500" style={{ width: `${Math.random() * 10 + 2}%` }} />
+            <div
+              className="h-full rounded-full bg-red-500"
+              style={{ width: `${2 + (toast.id.charCodeAt(0) % 9)}%` }}
+            />
           </div>
           <p className="text-[10px] text-muted contrast-more:text-paper">
             {isES ? "No es real. Solo una notificación falsa." : "Not real. Just a fake notification."}
@@ -269,7 +272,7 @@ export function MetaToast({ locale = "en" }: { locale?: string }) {
     if (sessionStorage.getItem(STORAGE_KEY)) return;
 
     const t = setTimeout(() => {
-      setToast(makeToast(locale));
+      setToast(makeToast());
     }, 4000);
 
     return () => clearTimeout(t);

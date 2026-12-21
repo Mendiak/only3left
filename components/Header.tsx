@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
@@ -14,16 +14,19 @@ export function Header() {
   const alternatePath = locale === "es" ? pathname.replace(/^\/es/, "") || "/" : `/es${pathname === "/" ? "" : pathname}`;
 
   const navItems = [
+    { href: localePath(locale, "/dark-patterns"), label: copy.guide },
     { href: localePath(locale, "/patterns"), label: copy.patterns },
     { href: localePath(locale, "/categories"), label: copy.categories },
     { href: localePath(locale, "/about"), label: copy.about },
   ];
 
   // Close the mobile panel after every navigation so it never stays open over
-  // the next page.
-  useEffect(() => {
+  // the next page. Adjusting state during render avoids an extra effect pass.
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   function isActive(href: string) {
     return pathname === href || pathname.startsWith(href + "/");

@@ -7,7 +7,7 @@ type CookieChoice = "accept" | "highlighted" | "manage" | null;
 
 const copy = {
   en: {
-    label: "CookieSimulator",
+    label: "Cookie simulator",
     title: "Consent banner",
     text: "We value your privacy and our thirty-four highly aligned advertising partners.",
     accept: "Accept",
@@ -17,7 +17,7 @@ const copy = {
     explanation: "Consent is shaped by unequal effort, unequal contrast, and a management path designed to tire out intent.",
   },
   es: {
-    label: "CookieSimulator",
+    label: "Simulador de cookies",
     title: "Banner de consentimiento",
     text: "Valoramos tu privacidad y a nuestros treinta y cuatro socios publicitarios estrechamente alineados.",
     accept: "Aceptar",

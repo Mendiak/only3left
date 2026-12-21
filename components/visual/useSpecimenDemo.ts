@@ -28,7 +28,9 @@ export function usePrefersReducedMotion() {
  */
 export function usePausableInterval(callback: () => void, delay: number, enabled = true) {
   const callbackRef = useRef(callback);
-  callbackRef.current = callback;
+  useEffect(() => {
+    callbackRef.current = callback;
+  });
   const reducedMotion = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
 

@@ -27,7 +27,7 @@ export const pillarContent: Record<Locale, PillarContent> = {
     ],
     sections: [
       {
-        heading: "The ten categories",
+        heading: "Types of dark patterns: the ten categories",
         paragraphs: [
           "Patterns cluster by what they exploit. This catalogue sorts them into ten families, each with its own page and examples:",
         ],
@@ -77,6 +77,10 @@ export const pillarContent: Record<Locale, PillarContent> = {
     ],
     faq: [
       {
+        q: "What is a dark pattern?",
+        a: "A dark pattern is a user interface designed to steer people into choices they would not have made if the options had been presented honestly, using asymmetry in attention, effort, wording or defaults.",
+      },
+      {
         q: "Who coined the term dark patterns?",
         a: "The UX designer Harry Brignull coined it in 2010 and published the first public catalogue of deceptive interfaces at deceptive.design.",
       },
@@ -105,7 +109,7 @@ export const pillarContent: Record<Locale, PillarContent> = {
     ],
     sections: [
       {
-        heading: "Las diez categorías",
+        heading: "Tipos de patrones oscuros: las diez categorías",
         paragraphs: [
           "Los patrones se agrupan por lo que explotan. Este catálogo los ordena en diez familias, cada una con su propia página y ejemplos:",
         ],
@@ -154,6 +158,10 @@ export const pillarContent: Record<Locale, PillarContent> = {
       },
     ],
     faq: [
+      {
+        q: "¿Qué es un patrón oscuro?",
+        a: "Un patrón oscuro es una interfaz diseñada para empujar a las personas hacia decisiones que no habrían tomado si las opciones se hubieran presentado con honestidad, usando asimetrías de atención, esfuerzo, redacción o valores por defecto.",
+      },
       {
         q: "¿Quién acuñó el término patrones oscuros?",
         a: "El diseñador de UX Harry Brignull lo acuñó en 2010 y publicó el primer catálogo público de interfaces engañosas en deceptive.design.",

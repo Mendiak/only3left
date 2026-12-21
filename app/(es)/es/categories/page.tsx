@@ -31,7 +31,7 @@ export default function SpanishCategoriesPage() {
           <p className="text-xs uppercase tracking-[0.28em] text-accent">Taxonomía</p>
           <h1 className="mt-4 text-4xl font-black sm:text-6xl">Categorías</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            Un mapa de museo para pequeños mecanismos persuasivos que hacen las interfaces menos honestas de lo que parecen.
+            El plano del museo: diez familias de tácticas que hacen que las interfaces parezcan más honestas de lo que son.
           </p>
         </div>
       </FadeInView>
@@ -56,7 +56,7 @@ export default function SpanishCategoriesPage() {
                       href={localePath("es", `/categories/${category.slug}`)}
                       className="mt-3 inline-block text-xs uppercase tracking-[0.18em] text-accent transition hover:text-paper"
                     >
-                      Leer la guía de la categoría →
+                      Leer la guía →
                     </Link>
                   </div>
                   <span className="text-sm uppercase tracking-[0.22em] text-accent">{categoryPatterns.length} patrones</span>

@@ -56,11 +56,12 @@ export function DefinitionSection({ locale }: { locale: Locale }) {
             {locale === "es" ? (
               <>
                 <p>
-                  Un patrón oscuro es una decisión de diseño de interfaz que empuja a la persona usuaria hacia una opción que
-                  no habría elegido si la alternativa se hubiera presentado con la misma claridad. El término lo acuñó{" "}
-                  <ExternalLink refId="brignull">Harry Brignull</ExternalLink> en 2010 y hoy aparece en la{" "}
+                  Un patrón oscuro es una decisión de diseño de interfaz que empuja al usuario hacia una opción que no
+                  habría elegido si la alternativa se hubiera presentado con la misma claridad. El término lo acuñó{" "}
+                  <ExternalLink refId="brignull">Harry Brignull</ExternalLink> en 2010 y hoy está en la{" "}
                   <ExternalLink refId="ucpd">normativa europea</ExternalLink>, en las guías de la{" "}
-                  <ExternalLink refId="ftc">FTC</ExternalLink> y en los equipos de producto que intentan evitarlos.
+                  <ExternalLink refId="ftc">FTC</ExternalLink> y en el vocabulario de los equipos de producto que intentan
+                  evitarlos.
                 </p>
                 <p>
                   Funcionan porque actúan antes del razonamiento: un contador que no se detiene, una casilla ya marcada, un enlace

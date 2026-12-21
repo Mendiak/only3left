@@ -1,10 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 
 const SESSION_KEY = "only3left-banner-dismissed";
 const ROTATE_MS = 6000;
+const DISMISS_EVENT = "only3left-banner-dismiss";
+
+function subscribeDismissed(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(DISMISS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(DISMISS_EVENT, onChange);
+  };
+}
+
+function getDismissedSnapshot(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function getServerDismissedSnapshot(): boolean {
+  return false;
+}
+
+function dismissBanner() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    /* storage unavailable */
+  }
+  window.dispatchEvent(new Event(DISMISS_EVENT));
+}
 
 const banners = {
   en: [
@@ -34,25 +65,24 @@ const banners = {
 };
 
 export function MetaBanner({ locale = "en" }: { locale?: string }) {
-  const [dismissed, setDismissed] = useState(false);
+  const dismissed = useSyncExternalStore(
+    subscribeDismissed,
+    getDismissedSnapshot,
+    getServerDismissedSnapshot
+  );
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const pathname = usePathname();
 
   const messages = banners[locale as keyof typeof banners] ?? banners.en;
 
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) setDismissed(true);
-    } catch {
-      /* storage unavailable */
-    }
-  }, []);
-
   // Each navigation restarts the rotation so the first message is predictable.
-  useEffect(() => {
+  const rotationKey = `${pathname}|${locale}`;
+  const [lastRotationKey, setLastRotationKey] = useState(rotationKey);
+  if (lastRotationKey !== rotationKey) {
+    setLastRotationKey(rotationKey);
     setIndex(0);
-  }, [pathname, locale]);
+  }
 
   useEffect(() => {
     if (dismissed || paused) return;
@@ -88,12 +118,7 @@ export function MetaBanner({ locale = "en" }: { locale?: string }) {
         <button
           type="button"
           onClick={() => {
-            setDismissed(true);
-            try {
-              sessionStorage.setItem(SESSION_KEY, "1");
-            } catch {
-              /* storage unavailable */
-            }
+            dismissBanner();
           }}
           aria-label={locale === "es" ? "Cerrar este aviso" : "Dismiss this banner"}
           className="shrink-0 rounded p-1 text-xs text-muted transition hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent contrast-more:text-paper"

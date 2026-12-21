@@ -6,7 +6,7 @@ Each pattern is documented as an **interface specimen**: named, classified, expl
 
 ## Features
 
-- **40 documented patterns** across 10 categories (Urgency, Pricing Traps, Subscription Traps, Interface Manipulation, Privacy, Social Engineering, Attention Capture, Gamification Abuse, Mobile Addiction, Trust & Authority Abuse)
+- **46 documented patterns** across 10 categories (Urgency, Pricing Traps, Subscription Traps, Interface Manipulation, Privacy, Social Engineering, Attention Capture, Gamification Abuse, Mobile Addiction, Trust & Authority Abuse)
 - **Interactive live specimens** — Fake Countdown, Cookie Simulator, Pricing Trap
 - **Detailed visual examples** for every pattern, built as realistic UI mockups
 - **Toxicity / severity meter** (1–5 scale)

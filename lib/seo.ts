@@ -12,7 +12,7 @@ export const SITE_URL = "https://only3left.vercel.app";
 export const SITE_NAME = "ONLY 3 LEFT™";
 
 // Fixed content revision date: sitemaps should not claim every page changed on every request.
-export const CONTENT_UPDATED = new Date("2026-11-05");
+export const CONTENT_UPDATED = new Date("2026-12-21");
 
 export function absoluteUrl(path: string) {
   return `${SITE_URL}${path === "/" ? "" : path}`;
@@ -35,7 +35,7 @@ export function rootMetadata(locale: Locale): Metadata {
       default: isEs
         ? "Patrones oscuros: catálogo de UX engañosa"
         : "Dark Patterns Catalogue | A field guide to deceptive UX",
-      template: "%s | ONLY 3 LEFT™",
+      template: "%s | ONLY 3 LEFT",
     },
     description: isEs
       ? "Un catálogo interactivo de patrones oscuros y técnicas de UX engañosa: nómbralas, clasifícalas y entiende la manipulación de interfaces."
@@ -409,7 +409,10 @@ export function pillarMetadata(locale: Locale): Metadata {
   const canonical = localePath(path, locale);
 
   return {
-    title: content.h1,
+    title:
+      locale === "es"
+        ? "¿Qué son los patrones oscuros? Definición y ejemplos"
+        : "What Are Dark Patterns? Definition and Examples",
     description: content.description,
     keywords:
       locale === "es"

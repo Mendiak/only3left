@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/i18n";
 
@@ -25,7 +26,16 @@ export function Footer() {
             </a>
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link
+            href={locale === "es" ? "/es/dark-patterns" : "/dark-patterns"}
+            className="underline underline-offset-2 hover:text-white"
+          >
+            {locale === "es" ? "Guía de patrones oscuros" : "Dark patterns guide"}
+          </Link>
+          <a href="/dataset.json" className="underline underline-offset-2 hover:text-white">
+            Dataset
+          </a>
           <a
             href="https://github.com/Mendiak/only3left"
             target="_blank"

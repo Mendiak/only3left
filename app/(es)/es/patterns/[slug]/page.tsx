@@ -23,6 +23,8 @@ type PatternPageProps = {
   }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return patterns.map((pattern) => ({ slug: pattern.slug }));
 }

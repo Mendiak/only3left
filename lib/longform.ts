@@ -552,4 +552,484 @@ export const longform: Record<string, Record<Locale, Longform>> = {
       ],
     },
   },
+  "forced-continuity": {
+    en: {
+      intro:
+        "Forced continuity is the auto-renewal dark pattern: a free trial or introductory price quietly turns into a paid subscription because the user was never given a clear, timely reminder that the clock had run out. Unlike a roach motel, the trap is not the exit form - it is the absence of an exit decision. The card on file does the rest.",
+      sections: [
+        {
+          heading: "How the mechanism actually works",
+          paragraphs: [
+            "The sequence is disarmingly simple. A user accepts a free trial with a card on file. The terms say the plan will renew unless cancelled before a date, but that sentence sits in grey text on the checkout screen, between a footnote and a terms link. No email arrives before the charge. On day eight the subscription begins and the first payment is taken silently.",
+            "The design bet is that the user will remember, not the calendar. By the time the charge appears on a statement it is small enough to miss and already past the refund window, so the path of least resistance is to keep the plan until the user notices - or to let the customer forget for months.",
+          ],
+        },
+        {
+          heading: "Real examples",
+          paragraphs: [
+            "A streaming service that offers thirty days free and bills on day thirty when the only reminder is a line in the confirmation email. A design tool whose monthly plan renews on the same day as sign-up, so every year a large annual charge appears in January with no prior notice. A mobile app whose weekly trial is cancelled only from the app store settings, never from inside the app.",
+            "A subtler version is the pre-charge reminder that exists but is engineered to be missed: a subject line that reads like a newsletter, a sender name that does not mention the product, or an email sent twelve hours before the payment.",
+          ],
+        },
+        {
+          heading: "Why it works",
+          paragraphs: [
+            "Forced continuity leans on present bias and the default bias. The future charge is felt as abstract, while the card form is immediate. Once the deadline passes, inertia takes over: cancelling requires a fresh decision, and a small recurring fee is easy to rationalise. The pattern also exploits the sheer number of subscriptions people hold; no one audits them manually.",
+            "In practice the business model depends on forgetting. Companies describe it as low-friction acquisition; the asymmetry is that the reminder, when it exists, is written for compliance rather than for the customer.",
+          ],
+        },
+        {
+          heading: "What the law says now",
+          paragraphs: [
+            "In the European Union, the Unfair Commercial Practices Directive treats a charge the consumer did not clearly agree to as a misleading or aggressive practice, and the Consumer Rights Directive requires explicit consent to any additional charge beyond the agreed payment. The Digital Services Act reinforces notice duties for subscription renewals.",
+            "In the United States, the FTC's negative option rule, strengthened by the 2024 click-to-cancel amendments, requires clear disclosure of renewal terms, express informed consent before charging, a simple cancellation path at least as easy as sign-up, and an unambiguous reminder before a free trial converts. California's automatic renewal law adds similar notice requirements.",
+          ],
+        },
+        {
+          heading: "The ethical alternative",
+          paragraphs: [
+            "Send a renewal reminder with the exact date and amount at least seven days before every charge, and make it look like a billing notice, not marketing. Require an affirmative step to start a paid plan after a trial: when the trial ends, pause the account and ask the user to confirm the first payment.",
+            "Put the renewal date and the one-click cancel link on the same settings screen, and confirm cancellation immediately with a receipt. A customer who stays after being reminded of the renewal is worth more than one who stays because the reminder was hidden.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "FTC - Negative Option Rule", url: "https://www.ftc.gov/legal-library/browse/rules/negative-option-rule" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directive 2005/29/EC on unfair commercial practices", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+    es: {
+      intro:
+        "La continuidad forzada es el patrón oscuro de la renovación automática: una prueba gratuita o un precio introductorio se convierte en silencio en una suscripción de pago porque al usuario nunca se le avisó de forma clara y puntual de que el plazo había vencido. A diferencia del roach motel, la trampa no es el formulario de salida: es la ausencia de una decisión de salida. La tarjeta guardada hace el resto.",
+      sections: [
+        {
+          heading: "Cómo funciona el mecanismo",
+          paragraphs: [
+            "La secuencia es engañosamente simple. El usuario acepta una prueba gratis con tarjeta. Las condiciones dicen que el plan se renovará salvo cancelación antes de una fecha, pero esa frase está en gris en la pantalla de pago, entre una nota al pie y un enlace a los términos. No llega ningún correo antes del cargo. El día ocho empieza la suscripción y se toma silenciosamente el primer pago.",
+            "La apuesta de diseño es que el usuario recuerde, no que el calendario avise. Cuando el cargo aparece en el extracto ya es pequeño como para pasarlo por alto y está fuera del plazo de devolución, así que lo más cómodo es mantener el plan hasta que el usuario lo note, o dejar que se olvide durante meses.",
+          ],
+        },
+        {
+          heading: "Ejemplos reales",
+          paragraphs: [
+            "Un servicio de streaming que ofrece treinta días gratis y cobra el día treinta cuando el único recordatorio es una línea en el correo de confirmación. Una herramienta de diseño cuyo plan mensual se renueva el mismo día del alta, de modo que cada enero aparece un cargo anual elevado sin aviso previo. Una app móvil cuya prueba semanal solo se cancela desde los ajustes de la tienda, nunca dentro de la app.",
+            "Una versión más sutil es el recordatorio previo al cargo que existe pero está diseñado para pasar desapercibido: un asunto que parece un boletín, un remitente que no nombra el producto o un correo enviado doce horas antes del pago.",
+          ],
+        },
+        {
+          heading: "Por qué funciona",
+          paragraphs: [
+            "La continuidad forzada se apoya en el sesgo de presente y el sesgo por defecto. El cargo futuro se siente abstracto, mientras el formulario de tarjeta es inmediato. Una vez superado el plazo, manda la inercia: cancelar exige una decisión nueva, y una cuota pequeña es fácil de justificar. El patrón también explota la cantidad de suscripciones que acumula la gente; nadie las audita a mano.",
+            "En la práctica el modelo de negocio depende del olvido. Las empresas lo presentan como adquisición de baja fricción; la asimetría es que el recordatorio, cuando existe, está escrito para cumplir la norma y no para avisar al cliente.",
+          ],
+        },
+        {
+          heading: "Qué dice la ley",
+          paragraphs: [
+            "En la Unión Europea, la Directiva sobre prácticas comerciales desleales considera engañoso o agresivo un cargo que el consumidor no aceptó con claridad, y la Directiva de derechos del consumidor exige consentimiento explícito para cualquier cargo adicional al pago acordado. El Reglamento de Servicios Digitales refuerza las obligaciones de aviso en renovaciones de suscripción.",
+            "En Estados Unidos, la norma de opción negativa de la FTC, reforzada con las enmiendas click-to-cancel de 2024, exige informar con claridad de las condiciones de renovación, obtener consentimiento informado expreso antes de cobrar, ofrecer una vía de cancelación tan sencilla como el alta y enviar un recordatorio inequívoco antes de que una prueba gratuita se convierta en pago. La ley de renovación automática de California añade requisitos de aviso similares.",
+          ],
+        },
+        {
+          heading: "La alternativa ética",
+          paragraphs: [
+            "Envía un recordatorio de renovación con la fecha e importe exactos al menos siete días antes de cada cargo, y haz que parezca un aviso de facturación, no publicidad. Exige un paso afirmativo para pasar a un plan de pago tras la prueba: cuando esta termina, pausa la cuenta y pide al usuario confirmar el primer pago.",
+            "Pon la fecha de renovación y el enlace de cancelación en un clic en la misma pantalla de ajustes, y confirma la cancelación al instante con un recibo. Un cliente que se queda tras recordarle la renovación vale más que uno que se queda porque el aviso estaba escondido.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "FTC - Negative Option Rule", url: "https://www.ftc.gov/legal-library/browse/rules/negative-option-rule" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directiva 2005/29/CE sobre prácticas comerciales desleales", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+  },
+  "nagging": {
+    en: {
+      intro:
+        "Nagging is the repeated request that refuses to take no for an answer. A newsletter pop-up on every page view, a permission prompt that returns the moment it is dismissed, a rating dialog that reappears after every session. Each ask is individually easy to refuse; the pattern is the deliberate decision to keep asking until refusal becomes more expensive than consent.",
+      sections: [
+        {
+          heading: "How the mechanism actually works",
+          paragraphs: [
+            "Nagging works on a simple arithmetic of attrition. If ten percent of users accept a prompt the first time, repeating it on every visit, or moving the close button each time, harvests a second and third slice of the audience. The cost of saying no is paid by the user in clicks and attention; the cost of asking is paid by the product once.",
+            "The pattern usually relies on three design choices: the request is triggered by an event the user cannot control (page load, scroll depth, app open), the refusal button is visually weaker or missing, and the frequency is set by the business rather than by the user. Some implementations re-ask after a fixed interval as short as a single session.",
+          ],
+        },
+        {
+          heading: "Real examples",
+          paragraphs: [
+            "A news site that opens a subscription or newsletter modal on every article, with the close control as a pale cross in a corner. A mobile game that asks for a five-star rating after every level, and after every dismissal. A browser or app that re-prompts for notification permission on each launch even after the user has said no, or that shows an in-app pre-prompt with a single affirmative button and a tiny skip link.",
+            "Nagging also appears as repeated session timeouts, re-login walls, and repeated cookie banners that return on each page because the refusal is stored in a session cookie rather than a persistent preference.",
+          ],
+        },
+        {
+          heading: "Why it works",
+          paragraphs: [
+            "The main lever is cognitive fatigue: every request costs a micro-decision, and users who are trying to finish a task will eventually click the button that makes the prompt go away. Reactance - the instinct to resist pressure - is real, but it fades with repetition, especially when the request is framed as helpful.",
+            "The secondary lever is misattributed compliance. A user who accepts after the fifth prompt has not changed their mind about the product; they have changed their mind about the cost of the dialog. The resulting consent is behaviourally real but not informed.",
+          ],
+        },
+        {
+          heading: "What the law says now",
+          paragraphs: [
+            "European data protection guidance is explicit: the EDPB's 2023 guidelines on dark patterns in social media interfaces name nagging as a pattern that invalidates consent because it impairs the user's freedom to choose. Repeatedly asking for consent that has been refused makes the refusal harder to sustain and therefore is not freely given under the GDPR.",
+            "Consumer law adds a second layer. The Unfair Commercial Practices Directive can treat persistent, unwanted solicitations as aggressive practices, and the Digital Markets Act requires that giving and withdrawing consent be equally easy. App store policies increasingly prohibit re-prompting after a permission denial.",
+          ],
+        },
+        {
+          heading: "The ethical alternative",
+          paragraphs: [
+            "Ask once, remember the answer, and respect it across sessions and devices. Offer a visible, clearly labelled close control with the same contrast as the primary button, and never re-ask after an explicit no for at least several months - ideally never, unless the user opens the relevant settings themselves.",
+            "Prefer contextual asks: a newsletter prompt after the reader has finished two articles, a rating prompt after a genuinely successful task, a permission prompt exactly when the feature that needs it is first used. If the request is ignored rather than refused, cap the frequency and let the user set it.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "EDPB - Guidelines 03/2022 on dark patterns in social media platform interfaces", url: "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-03-2022-dark-patterns-social-media-platform-interfaces_en" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directive 2005/29/EC on unfair commercial practices", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+    es: {
+      intro:
+        "La insistencia repetitiva es la petición que se niega a aceptar un no. Un pop-up de newsletter en cada visita, un aviso de permisos que vuelve en cuanto se cierra, un diálogo de valoración que reaparece tras cada sesión. Cada petición es fácil de rechazar por separado; el patrón es la decisión deliberada de seguir preguntando hasta que negarse cueste más que aceptar.",
+      sections: [
+        {
+          heading: "Cómo funciona el mecanismo",
+          paragraphs: [
+            "La insistencia funciona con una aritmética simple de desgaste. Si un diez por ciento de usuarios acepta un aviso la primera vez, repetirlo en cada visita, o mover el botón de cerrar cada vez, cosecha una segunda y una tercera parte de la audiencia. El coste de decir no lo paga el usuario en clics y atención; el de preguntar lo paga el producto una sola vez.",
+            "El patrón suele apoyarse en tres decisiones de diseño: la petición se dispara con un evento que el usuario no controla (carga de página, scroll, abrir la app), el botón de rechazo es visualmente más débil o no existe, y la frecuencia la decide el negocio y no el usuario. Algunas implementaciones vuelven a preguntar tras un intervalo tan corto como una sola sesión.",
+          ],
+        },
+        {
+          heading: "Ejemplos reales",
+          paragraphs: [
+            "Un diario que abre un modal de suscripción o newsletter en cada artículo, con el cierre como una equis pálida en una esquina. Un juego móvil que pide cinco estrellas tras cada nivel, y tras cada negativa. Un navegador o una app que vuelve a pedir permiso de notificaciones en cada arranque aunque el usuario ya haya dicho no, o que muestra un preaviso con un único botón afirmativo y un enlace de omitir diminuto.",
+            "La insistencia también aparece como cierres de sesión repetidos, muros de re-login y banners de cookies que vuelven en cada página porque el rechazo se guarda en una cookie de sesión en lugar de en una preferencia persistente.",
+          ],
+        },
+        {
+          heading: "Por qué funciona",
+          paragraphs: [
+            "La palanca principal es la fatiga cognitiva: cada petición cuesta una microdecisión, y quien intenta terminar una tarea acabará pulsando el botón que haga desaparecer el aviso. La reactancia -el instinto de resistir la presión- es real, pero se agota con la repetición, sobre todo cuando la petición se presenta como ayuda.",
+            "La palanca secundaria es la conformidad mal atribuida. Quien acepta en la quinta petición no ha cambiado de opinión sobre el producto; ha cambiado de opinión sobre el coste del diálogo. Ese consentimiento es real en términos de conducta, pero no es informado.",
+          ],
+        },
+        {
+          heading: "Qué dice la ley",
+          paragraphs: [
+            "La guía europea de protección de datos es explícita: las directrices del EDPB de 2023 sobre patrones oscuros en interfaces de redes sociales nombran la insistencia como un patrón que invalida el consentimiento porque merma la libertad de elección. Preguntar una y otra vez por un consentimiento ya rechazado hace que el rechazo sea más difícil de sostener y, por tanto, no es libre según el RGPD.",
+            "El derecho de consumo añade una segunda capa. La Directiva sobre prácticas comerciales desleales puede considerar agresivas las solicitudes persistentes y no deseadas, y el Reglamento de Mercados Digitales exige que dar y retirar el consentimiento sea igual de fácil. Las políticas de las tiendas de apps prohíben cada vez más volver a pedir permiso tras una negativa.",
+          ],
+        },
+        {
+          heading: "La alternativa ética",
+          paragraphs: [
+            "Pregunta una vez, recuerda la respuesta y respétala en sesiones y dispositivos. Ofrece un control de cierre visible y bien etiquetado, con el mismo contraste que el botón principal, y no vuelvas a preguntar tras un no explícito durante al menos varios meses, idealmente nunca, salvo que el usuario abra los ajustes correspondientes.",
+            "Prefiere peticiones contextuales: una newsletter después de que el lector haya terminado dos artículos, una valoración tras una tarea realmente completada, un permiso justo cuando se usa por primera vez la función que lo necesita. Si la petición se ignora en vez de rechazarse, limita la frecuencia y deja que el usuario la configure.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "EDPB - Directrices 03/2022 sobre patrones oscuros en interfaces de redes sociales", url: "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-03-2022-dark-patterns-social-media-platform-interfaces_en" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directiva 2005/29/CE sobre prácticas comerciales desleales", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+  },
+  "hidden-cancellation": {
+    en: {
+      intro:
+        "Hidden cancellation is the quieter sibling of the roach motel: cancellation technically exists, but the interface hides the path to it. The exit is not blocked; it is buried under vague labels, nested settings, support-only workflows and links styled to look like something else. The user who gives up is not refusing to cancel - they simply never find the door.",
+      sections: [
+        {
+          heading: "How the mechanism actually works",
+          paragraphs: [
+            "The pattern relies on information architecture as friction. The cancel action is placed in a submenu labelled Manage plan, or behind an account icon, or inside a help centre article rather than the billing page. When the user reaches it, the link may be grey, small, or worded as Pause billing rather than Cancel. In some products the only way to cancel is to contact support during business hours.",
+            "The key move is a separation of finding from deciding. Companies that claim one-click cancellation can still make the one click require four correct guesses about where it lives. Each step has a plausible product reason - billing settings belong under account, help belongs in help - and each step lets a share of users drop out.",
+          ],
+        },
+        {
+          heading: "Real examples",
+          paragraphs: [
+            "A streaming plan whose cancellation lives under Account > Plan > Manage membership > Switch or cancel, never in the main navigation. A mobile app where the subscription page has a prominent Upgrade button and no visible cancel link until the user scrolls past the feature list. A SaaS tool whose help article sends users to a billing page that still does not mention cancellation.",
+            "Also common: cancellation requires a live chat or phone call, or requires typing a reason before the final button appears, or only works on desktop while sign-up worked on mobile.",
+          ],
+        },
+        {
+          heading: "Why it works",
+          paragraphs: [
+            "Hidden cancellation converts a clear intention into a search problem. The user starts with moderate motivation to cancel, loses confidence at every ambiguous label, and may conclude that cancellation is not offered online - which is sometimes exactly the message the flow is designed to send. Cognitive load and loss aversion then finish the job by making the current state feel safer than the unknown.",
+            "Because the pattern hides rather than denies, companies can argue that cancellation exists in good faith. The ethical cost is that the interface is designed to produce a failure of completion, and the metric that looks like retention is often just confusion.",
+          ],
+        },
+        {
+          heading: "What the law says now",
+          paragraphs: [
+            "In the EU, the Digital Services Act requires online platforms to make cancellation available through the same medium used to subscribe, and the amended Consumer Rights Directive introduces a right to withdraw from digital contracts online without any additional steps. Unfair commercial practices rules catch flows whose obscurity materially distorts consumer choice.",
+            "In the United States, the FTC's click-to-cancel rule requires that cancelling be at least as easy as signing up and that it be available through the same medium. It explicitly disallows requiring a phone call, a chat or an email when the user subscribed online.",
+          ],
+        },
+        {
+          heading: "The ethical alternative",
+          paragraphs: [
+            "Put a plainly labelled Cancel subscription link in account settings, above the fold, with the same visual weight as Change plan. If cancellation must include an offer, make the offer skippable in one action and never hide the final confirm behind it. Show the end date, any remaining balance and what the customer keeps after cancelling.",
+            "After cancellation, send an immediate confirmation email and keep the account in read-only mode so data can be retrieved. The best retention metric is the share of customers who stay after seeing an honest cancel page, not the share who fail to find one.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "FTC - Negative Option Rule", url: "https://www.ftc.gov/legal-library/browse/rules/negative-option-rule" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directive 2005/29/EC on unfair commercial practices", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+    es: {
+      intro:
+        "La cancelación oculta es el hermano silencioso del roach motel: cancelar existe técnicamente, pero la interfaz esconde el camino. La salida no está bloqueada; está enterrada bajo etiquetas vagas, ajustes anidados, flujos que solo pasan por soporte y enlaces con aspecto de otra cosa. Quien se rinde no se niega a cancelar: simplemente nunca encuentra la puerta.",
+      sections: [
+        {
+          heading: "Cómo funciona el mecanismo",
+          paragraphs: [
+            "El patrón se apoya en la arquitectura de la información como fricción. La acción de cancelar vive en un submenú llamado Gestionar plan, o detrás de un icono de cuenta, o dentro de un artículo del centro de ayuda en lugar de la página de facturación. Al llegar, el enlace puede ser gris, pequeño o hablar de Pausar facturación en vez de Cancelar. En algunos productos solo se cancela contactando con soporte en horario comercial.",
+            "El movimiento clave es separar encontrar de decidir. Una empresa que promete cancelación en un clic puede seguir exigiendo cuatro conjeturas correctas sobre dónde está ese clic. Cada paso tiene una excusa de producto plausible -la facturación va en la cuenta, la ayuda va en ayuda- y cada paso deja por el camino a una parte de los usuarios.",
+          ],
+        },
+        {
+          heading: "Ejemplos reales",
+          paragraphs: [
+            "Un plan de streaming cuya cancelación vive en Cuenta > Plan > Gestionar membresía > Cambiar o cancelar, nunca en la navegación principal. Una app móvil cuya página de suscripción tiene un botón destacado de Mejorar y ningún enlace de cancelar visible hasta pasar la lista de funciones. Una herramienta SaaS cuyo artículo de ayuda remite a una página de facturación que sigue sin mencionar la cancelación.",
+            "También es común que cancelar exija un chat en vivo o una llamada, o escribir un motivo antes de que aparezca el botón final, o que solo funcione en escritorio mientras el alta funcionaba en el móvil.",
+          ],
+        },
+        {
+          heading: "Por qué funciona",
+          paragraphs: [
+            "La cancelación oculta convierte una intención clara en un problema de búsqueda. El usuario empieza con motivación moderada para irse, pierde confianza en cada etiqueta ambigua y puede concluir que no hay cancelación online, que es a veces exactamente el mensaje que el flujo quiere transmitir. La carga cognitiva y la aversión a la pérdida rematan haciendo que el estado actual parezca más seguro que lo desconocido.",
+            "Como el patrón esconde en lugar de negar, las empresas pueden alegar que la cancelación existe de buena fe. El coste ético es que la interfaz está diseñada para provocar un fallo de finalización, y la métrica que parece retención suele ser simple confusión.",
+          ],
+        },
+        {
+          heading: "Qué dice la ley",
+          paragraphs: [
+            "En la UE, el Reglamento de Servicios Digitales exige a las plataformas online ofrecer la cancelación por el mismo medio usado para suscribirse, y la Directiva de derechos del consumidor modificada introduce el derecho a desistir de contratos digitales online sin pasos adicionales. Las normas de prácticas desleales alcanzan los flujos cuya oscuridad distorsiona materialmente la elección.",
+            "En Estados Unidos, la norma click-to-cancel de la FTC exige que cancelar sea al menos tan fácil como suscribirse y que esté disponible por el mismo medio. Prohíbe expresamente exigir llamada, chat o correo cuando el usuario se suscribió online.",
+          ],
+        },
+        {
+          heading: "La alternativa ética",
+          paragraphs: [
+            "Pon un enlace claramente etiquetado de Cancelar suscripción en los ajustes de cuenta, visible sin hacer scroll, con el mismo peso visual que Cambiar plan. Si la cancelación incluye una oferta, hazla omitible en una sola acción y no escondas nunca la confirmación final detrás de ella. Muestra la fecha de fin, el saldo pendiente y qué conserva el cliente tras cancelar.",
+            "Tras cancelar, envía un correo de confirmación inmediato y deja la cuenta en modo solo lectura para poder recuperar los datos. La mejor métrica de retención es la proporción de clientes que se quedan después de ver una página de cancelación honesta, no la que no consigue encontrarla.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "FTC - Negative Option Rule", url: "https://www.ftc.gov/legal-library/browse/rules/negative-option-rule" },
+        { label: "FTC - Bringing Dark Patterns to Light (2022)", url: "https://www.ftc.gov/reports/bringing-dark-patterns-light" },
+        { label: "Directiva 2005/29/CE sobre prácticas comerciales desleales", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+  },
+  "preselected-options": {
+    en: {
+      intro:
+        "Preselected options are choices the interface has already made on the user's behalf. The upgraded plan, the insurance add-on, the marketing consent box, the seat selection and the annual billing toggle all arrive ticked. The user can in principle untick them, which is what makes the pattern deniable - and the default, not the user, that decides.",
+      sections: [
+        {
+          heading: "How the mechanism actually works",
+          paragraphs: [
+            "Defaults exploit a simple behavioural fact: most people accept the state in front of them. Changing a pre-ticked box requires noticing it, understanding its consequence and taking an action, while leaving it alone requires nothing. Studies of organ donation and retirement savings show how strongly defaults shape outcomes even when alternatives are easy to choose.",
+            "The pattern adds a second layer in commercial settings. Preselected extras are often styled to blend into the form, placed below the fold, or phrased in double negatives. The total price shown at the top does not include them until the next step. The user reads the first number, clicks continue, and the default becomes a purchase.",
+          ],
+        },
+        {
+          heading: "Real examples",
+          paragraphs: [
+            "A checkout with travel insurance, SMS updates or a donation to charity ticked by default. A sign-up form where the privacy policy checkbox is pre-ticked or where marketing consent is bundled into accepting the terms. A pricing page defaulting to annual billing with a large discount badge while monthly is unselected and dimmed. A hotel booking flow that includes breakfast or airport transfer as a checked extra.",
+            "Cookie banners are the most common case of all: non-essential categories switched on before the user has done anything, with the only visible action being Accept all.",
+          ],
+        },
+        {
+          heading: "Why it works",
+          paragraphs: [
+            "Default bias and status-quo bias do most of the work, helped by cognitive load and the anchoring effect of the headline price. A preselected extra is psychologically close to free at the moment of choice, and the cost only becomes visible later on the invoice, when it is attributed to the product rather than to the default.",
+            "There is also a legitimacy effect: because the option is visible and technically changeable, teams describe it as transparent. The asymmetry is effort - one party designed the default, the other has to fight it.",
+          ],
+        },
+        {
+          heading: "What the law says now",
+          paragraphs: [
+            "For consent, the bar is explicit. GDPR requires a clear affirmative action, so pre-ticked boxes do not count; the Court of Justice held in Planet49 (C-673/17) that a pre-ticked checkbox is not valid consent to cookies. The EDPB's dark patterns guidelines list preselected options as invalid consent.",
+            "For purchases, the Consumer Rights Directive requires that optional extras be accepted explicitly and not by default, and US rules treat pre-checked recurring charges without informed consent as negative option billing violations. The Digital Services Act bans misleading interface design on regulated platforms, including defaults that distort free choice.",
+          ],
+        },
+        {
+          heading: "The ethical alternative",
+          paragraphs: [
+            "Start every optional choice empty, and let the user opt in to extras and marketing. If a default is genuinely necessary - a clearly relevant shipping option, for instance - choose the minimum-cost option and state why it is selected. Show the full total including all selected extras before the payment step, and make annual and monthly pricing equally visible.",
+            "For consent, use separate, unticked checkboxes for terms, analytics and marketing, with plain-language labels. Acceptance rates will fall; that drop is the difference between a choice made and a choice harvested.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "CJEU - Planet49 (C-673/17)", url: "https://curia.europa.eu/juris/liste.jsf?num=C-673/17" },
+        { label: "EDPB - Guidelines 03/2022 on dark patterns", url: "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-03-2022-dark-patterns-social-media-platform-interfaces_en" },
+        { label: "Directive 2005/29/EC on unfair commercial practices", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+    es: {
+      intro:
+        "Las opciones preseleccionadas son decisiones que la interfaz ya ha tomado en nombre del usuario. El plan superior, el seguro adicional, la casilla de consentimiento de marketing, la elección de asiento y el interruptor de facturación anual llegan marcados. En principio se pueden desmarcar, y eso hace que el patrón sea negable; en la práctica decide el valor por defecto, no el usuario.",
+      sections: [
+        {
+          heading: "Cómo funciona el mecanismo",
+          paragraphs: [
+            "Los valores por defecto explotan un hecho conductual simple: la mayoría de la gente acepta el estado que tiene delante. Cambiar una casilla premarcada exige fijarse, entender la consecuencia y actuar; dejarla igual no exige nada. Los estudios sobre donación de órganos y ahorro para la jubilación muestran hasta qué punto los valores por defecto moldean los resultados aunque las alternativas sean fáciles de elegir.",
+            "En entornos comerciales el patrón añade una segunda capa. Los extras preseleccionados se disfrazan en el formulario, se colocan bajo el pliegue o se redactan con dobles negativas. El precio total que se ve arriba no los incluye hasta el paso siguiente. El usuario lee la primera cifra, pulsa continuar y el valor por defecto se convierte en compra.",
+          ],
+        },
+        {
+          heading: "Ejemplos reales",
+          paragraphs: [
+            "Un pago con seguro de viaje, avisos por SMS o una donación benéfica marcados por defecto. Un formulario de registro donde la casilla de privacidad llega premarcada o el consentimiento de marketing va incluido en aceptar los términos. Una página de precios que elige la facturación anual con una insignia de descuento grande mientras la mensual está sin seleccionar y apagada. Un flujo de reserva de hotel que incluye desayuno o traslado como extra marcado.",
+            "Los banners de cookies son el caso más común de todos: categorías no esenciales activadas antes de que el usuario haga nada, con la única acción visible de Aceptar todo.",
+          ],
+        },
+        {
+          heading: "Por qué funciona",
+          paragraphs: [
+            "El sesgo por defecto y el sesgo de statu quo hacen casi todo el trabajo, ayudados por la carga cognitiva y el anclaje del precio principal. Un extra preseleccionado se siente casi gratis en el momento de elegir, y el coste solo aparece después en la factura, cuando se atribuye al producto y no al valor por defecto.",
+            "Hay además un efecto de legitimidad: como la opción es visible y técnicamente modificable, los equipos lo describen como transparencia. La asimetría está en el esfuerzo: una parte diseñó el valor por defecto y la otra tiene que pelearse con él.",
+          ],
+        },
+        {
+          heading: "Qué dice la ley",
+          paragraphs: [
+            "En materia de consentimiento, el listón es explícito. El RGPD exige una acción afirmativa clara, así que las casillas premarcadas no valen; el Tribunal de Justicia de la UE sentenció en Planet49 (C-673/17) que una casilla premarcada no es consentimiento válido para cookies. Las directrices del EDPB sobre patrones oscuros citan la preselección como consentimiento inválido.",
+            "En compras, la Directiva de derechos del consumidor exige que los extras opcionales se acepten de forma explícita y no por defecto, y las normas estadounidenses tratan los cargos recurrentes premarcados sin consentimiento informado como infracciones de opción negativa. El Reglamento de Servicios Digitales prohíbe interfaces engañosas en plataformas reguladas, incluidos valores por defecto que distorsionan la elección libre.",
+          ],
+        },
+        {
+          heading: "La alternativa ética",
+          paragraphs: [
+            "Empieza cada elección opcional en vacío y deja que el usuario active extras y marketing. Si un valor por defecto es realmente necesario -por ejemplo, una opción de envío claramente relevante-, elige la de menor coste y explica por qué está seleccionada. Muestra el total completo con todos los extras seleccionados antes del pago y da la misma visibilidad al precio anual y al mensual.",
+            "Para el consentimiento, usa casillas separadas y desmarcadas para términos, analítica y marketing, con etiquetas en lenguaje claro. Las tasas de aceptación bajarán; esa caída es la diferencia entre una elección tomada y una elección cosechada.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "TJUE - Planet49 (C-673/17)", url: "https://curia.europa.eu/juris/liste.jsf?num=C-673/17" },
+        { label: "EDPB - Directrices 03/2022 sobre patrones oscuros", url: "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-03-2022-dark-patterns-social-media-platform-interfaces_en" },
+        { label: "Directiva 2005/29/CE sobre prácticas comerciales desleales", url: "https://eur-lex.europa.eu/eli/dir/2005/29/oj" },
+      ],
+    },
+  },
+  "autoplay-trap": {
+    en: {
+      intro:
+        "The autoplay trap is a media interface that starts the next thing before the user has decided whether to stay. A video rolls into the next episode after a short countdown, a feed loads another clip the moment the current one ends, sound arrives before consent. Play buttons have become opt-out controls: the default is more content, and stopping requires a deliberate act.",
+      sections: [
+        {
+          heading: "How the mechanism actually works",
+          paragraphs: [
+            "Autoplay removes the moment of decision. In a sequential interface, each item ends with a choice: continue or leave. Autoplay fills that gap with the next item and a countdown that is long enough to be noticed but not long enough to think. Clicking cancel is possible, but it is an extra action in a moment when attention has just been released.",
+            "The pattern compounds through sequencing. Episodes are ordered so that the most engaging hook comes first, autoplay previews are cut to start with a climax, and the next video is loaded below the fold so that scrolling that far feels like continuing what was already happening. On some platforms the next item starts muted, then prompts the user to unmute - consent is requested for sound, not for the next twenty minutes of viewing.",
+          ],
+        },
+        {
+          heading: "Real examples",
+          paragraphs: [
+            "A streaming service that plays the next episode after a ten-second countdown and buries the cancel option in a corner. A short-video feed that auto-advances with no clear end, so every swipe restarts the loop. A news site where an article page starts an autoplaying video with sound, or where related videos autoplay in a sidebar. A music or podcast app that keeps playing a station after the chosen album ends.",
+            "Also common: autoplaying carousels on homepages that move before a slide can be read, and live-stream pages that automatically tune into the next recommended stream when one ends.",
+          ],
+        },
+        {
+          heading: "Why it works",
+          paragraphs: [
+            "Autoplay exploits continuity and sunk attention. Once a video is playing, the cost of stopping feels higher than the cost of letting it run, and the next item inherits the attention earned by the previous one. Variable reward keeps users watching for the occasional strong clip, while the absence of a natural end removes the cue to leave.",
+            "The effect for the business is measurable in watch time, which is why the pattern persists even when it harms sleep, concentration and user satisfaction. The metric rewards the trap and hides its cost in the time people spend regretting it.",
+          ],
+        },
+        {
+          heading: "What the law says now",
+          paragraphs: [
+            "Autoplay is not banned as such, but several rules touch it. The EU's Audiovisual Media Services Directive allows member states to require clear controls to stop autoplay and to protect minors, and the Digital Services Act requires recommender systems to offer at least one non-profiled option and to explain why content is recommended. Consumer law catches autoplay video with unconsented sound as an unwanted commercial communication.",
+            "Accessibility rules also matter. WCAG requires that moving or auto-updating content lasting more than five seconds can be paused, stopped or hidden. A carousel or video that cannot be stopped fails that criterion regardless of jurisdiction.",
+          ],
+        },
+        {
+          heading: "The ethical alternative",
+          paragraphs: [
+            "End on an end card: when a video finishes, show what is next and wait for a click. If you keep autoplay, default it off, remember the user's preference, and make the cancel control as prominent as the countdown. Never start audio without an explicit action, and never auto-advance in a feed without a visible stop.",
+            "Provide a session limit or a watch-time summary for long sessions, and order recommendations by relevance rather than by hook strength alone. The point is not to make leaving easy because leaving is good; it is to make staying a choice the user can actually make.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "WCAG 2.2 - Pause, Stop, Hide (2.2.2)", url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" },
+        { label: "Regulation (EU) 2022/2065 - Digital Services Act", url: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj" },
+        { label: "Directive (EU) 2018/1808 - Audiovisual Media Services", url: "https://eur-lex.europa.eu/eli/dir/2018/1808/oj" },
+      ],
+    },
+    es: {
+      intro:
+        "La trampa de autoplay es una interfaz de medios que pone en marcha lo siguiente antes de que el usuario decida si se queda. Un vídeo enlaza con el siguiente episodio tras una cuenta atrás breve, un feed carga otro clip en cuanto termina el actual, el sonido llega antes que el consentimiento. El botón de reproducir se ha vuelto un control de exclusión: lo predeterminado es más contenido, y parar exige un acto deliberado.",
+      sections: [
+        {
+          heading: "Cómo funciona el mecanismo",
+          paragraphs: [
+            "El autoplay elimina el momento de decidir. En una interfaz secuencial, cada pieza termina con una elección: seguir o irse. El autoplay llena ese hueco con la siguiente pieza y una cuenta atrás lo bastante larga para notarse y lo bastante corta para no pensar. Cancelar es posible, pero es una acción extra en un instante en que la atención acaba de soltarse.",
+            "El patrón se multiplica con la secuencia. Los episodios se ordenan para que el gancho más fuerte vaya primero, los avances automáticos se cortan para empezar por el clímax y el siguiente vídeo se carga bajo el pliegue para que llegar hasta él se sienta como seguir lo que ya pasaba. En algunas plataformas lo siguiente arranca silenciado y luego pide activar el sonido: el consentimiento se pide para el audio, no para los próximos veinte minutos de visionado.",
+          ],
+        },
+        {
+          heading: "Ejemplos reales",
+          paragraphs: [
+            "Un servicio de streaming que reproduce el siguiente episodio tras diez segundos de cuenta atrás y esconde la opción de cancelar en una esquina. Un feed de vídeos cortos que avanza solo sin final claro, de modo que cada deslizamiento reinicia el bucle. Un diario cuya página de artículo arranca un vídeo con sonido, o cuyos vídeos relacionados se reproducen solos en una columna. Una app de música o pódcast que sigue con una emisora cuando acaba el álbum elegido.",
+            "También es habitual el carrusel automático en portadas que se mueve antes de que se pueda leer una diapositiva, y las páginas de directo que sintonizan solas el siguiente canal recomendado cuando termina uno.",
+          ],
+        },
+        {
+          heading: "Por qué funciona",
+          paragraphs: [
+            "El autoplay explota la continuidad y la atención ya invertida. Cuando un vídeo ya se está reproduciendo, pararlo se siente más caro que dejarlo correr, y la siguiente pieza hereda la atención que ganó la anterior. La recompensa variable mantiene a la gente mirando por el clip ocasionalmente bueno, mientras la ausencia de un final natural elimina la señal para irse.",
+            "Para el negocio el efecto se mide en tiempo de visionado, y por eso el patrón persiste aunque dañe el sueño, la concentración y la satisfacción. La métrica premia la trampa y esconde su coste en el tiempo que la gente pasa lamentándolo.",
+          ],
+        },
+        {
+          heading: "Qué dice la ley",
+          paragraphs: [
+            "El autoplay no está prohibido como tal, pero varias normas lo tocan. La Directiva europea de servicios de comunicación audiovisual permite a los Estados exigir controles claros para detener la reproducción automática y proteger a menores, y el Reglamento de Servicios Digitales obliga a los sistemas de recomendación a ofrecer al menos una opción no basada en perfiles y a explicar por qué se recomienda un contenido. El derecho de consumo considera comunicación comercial no deseada el vídeo que arranca con sonido sin consentimiento.",
+            "Las reglas de accesibilidad también cuentan. La WCAG exige que el contenido en movimiento o que se actualiza solo durante más de cinco segundos se pueda pausar, detener u ocultar. Un carrusel o vídeo que no se puede parar incumple ese criterio sea cual sea la jurisdicción.",
+          ],
+        },
+        {
+          heading: "La alternativa ética",
+          paragraphs: [
+            "Termina en una tarjeta final: cuando acaba un vídeo, muestra qué viene después y espera un clic. Si mantienes el autoplay, que venga apagado por defecto, recuerda la preferencia del usuario y haz el control de cancelar tan visible como la cuenta atrás. Nunca inicies audio sin una acción explícita y no avances solo en un feed sin una parada visible.",
+            "Ofrece un límite de sesión o un resumen de tiempo de visionado en sesiones largas, y ordena las recomendaciones por relevancia y no solo por fuerza del gancho. La idea no es facilitar irse porque irse sea bueno, sino hacer que quedarse sea una elección que el usuario pueda tomar de verdad.",
+          ],
+        },
+      ],
+      sources: [
+        { label: "Deceptive Patterns - Harry Brignull", url: "https://deceptive.design/" },
+        { label: "WCAG 2.2 - Pausar, detener, ocultar (2.2.2)", url: "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" },
+        { label: "Reglamento (UE) 2022/2065 - Reglamento de Servicios Digitales", url: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj" },
+        { label: "Directiva (UE) 2018/1808 - Servicios de comunicación audiovisual", url: "https://eur-lex.europa.eu/eli/dir/2018/1808/oj" },
+      ],
+    },
+  },
 };

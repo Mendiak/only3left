@@ -2,10 +2,10 @@ import Link from "next/link";
 import { FaqBlock } from "@/components/FaqBlock";
 import { ReferenceList } from "@/components/ReferenceList";
 import { categories } from "@/lib/categories";
-import { localizeCategoryData } from "@/lib/i18n";
+import { localizeCategoryData, localizePattern } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { pillarContent } from "@/lib/pillarContent";
-import { getPattern } from "@/lib/patterns";
+import { getPattern, getPatternsByCategory, patterns } from "@/lib/patterns";
 import { jsonLdScript, pillarJsonLd } from "@/lib/seo";
 
 const showcase = ["roach-motel", "fake-scarcity", "confirmshaming", "drip-pricing"];
@@ -19,7 +19,8 @@ export function PillarPageView({ locale }: { locale: Locale }) {
       ? {
           home: "Inicio",
           catalogue: "Catálogo completo",
-          examples: "Ejemplos citados en este catálogo",
+          examples: "Ejemplos de patrones oscuros",
+          index: `Los ${patterns.length} patrones oscuros por categoría`,
           faq: "Preguntas frecuentes",
           read: "Leer",
           references: "Fuentes y lecturas",
@@ -27,7 +28,8 @@ export function PillarPageView({ locale }: { locale: Locale }) {
       : {
           home: "Home",
           catalogue: "Full catalogue",
-          examples: "Examples cited in this catalogue",
+          examples: "Dark pattern examples",
+          index: `All ${patterns.length} dark patterns by category`,
           faq: "Frequently asked questions",
           read: "Read",
           references: "Sources and further reading",
@@ -80,8 +82,8 @@ export function PillarPageView({ locale }: { locale: Locale }) {
           </section>
         ))}
 
-        <section className="border-b border-white/10 py-10" aria-labelledby="category-index">
-          <h2 id="category-index" className="text-2xl font-semibold">
+        <section className="border-b border-white/10 py-10" aria-labelledby="examples">
+          <h2 id="examples" className="text-2xl font-semibold">
             {labels.examples}
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -112,6 +114,40 @@ export function PillarPageView({ locale }: { locale: Locale }) {
                 {localizeCategoryData(category, locale).title}
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section className="border-b border-white/10 py-10" aria-labelledby="pattern-index">
+          <h2 id="pattern-index" className="text-2xl font-semibold">
+            {labels.index}
+          </h2>
+          <div className="mt-6 space-y-7">
+            {categories.map((category) => {
+              const items = getPatternsByCategory(category.title);
+              if (items.length === 0) return null;
+
+              return (
+                <div key={category.slug}>
+                  <h3 className="text-sm uppercase tracking-[0.2em] text-accent">
+                    <Link href={`${prefix}/categories/${category.slug}`} className="transition hover:text-paper">
+                      {localizeCategoryData(category, locale).title}
+                    </Link>
+                  </h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {items.map((pattern) => (
+                      <li key={pattern.slug}>
+                        <Link
+                          href={`${prefix}/patterns/${pattern.slug}`}
+                          className="inline-block border border-white/10 bg-surface px-3 py-1.5 text-sm text-paper transition hover:border-accent hover:text-accent"
+                        >
+                          {localizePattern(pattern, locale).title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </section>
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "only3left-consent";
+const CHANGE_EVENT = "only3left-consent-change";
 
 function loadConsent(): boolean | null {
   if (typeof window === "undefined") return null;
@@ -15,17 +16,33 @@ function loadConsent(): boolean | null {
 
 function saveConsent(value: boolean) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch { /* ignore */ }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+
+function getSnapshot(): boolean | null {
+  return loadConsent();
+}
+
+function getServerSnapshot(): undefined {
+  return undefined;
 }
 
 export function useConsent() {
-  const [consented, setConsented] = useState<boolean | null>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    setConsented(loadConsent());
-    setReady(true);
-  }, []);
-  const accept = () => { saveConsent(true); setConsented(true); };
-  const reject = () => { saveConsent(false); setConsented(false); };
+  // `undefined` means the client value has not been read yet (SSR/hydration).
+  const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const ready = stored !== undefined;
+  const consented = stored ?? null;
+  const accept = () => saveConsent(true);
+  const reject = () => saveConsent(false);
   return { consented, ready, accept, reject };
 }
 

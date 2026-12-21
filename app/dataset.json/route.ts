@@ -10,7 +10,7 @@ export function GET() {
   const body = {
     name: "ONLY 3 LEFT dark pattern catalogue",
     version: "1.0.0",
-    updated: "2026-11-05",
+    updated: "2026-12-21",
     license: "CC BY 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
     attribution: "ONLY 3 LEFT — https://only3left.vercel.app",

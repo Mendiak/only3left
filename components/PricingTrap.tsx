@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 
 const copy = {
   en: {
-    label: "PricingTrap",
+    label: "Pricing trap",
     title: "Plan comparison",
     plans: [
       { name: "Basic", price: "5€", note: "Functional, austere, vaguely punished." },
@@ -16,7 +16,7 @@ const copy = {
     explanation: "The extreme plan makes the target plan feel moderate.",
   },
   es: {
-    label: "PricingTrap",
+    label: "Trampa de precios",
     title: "Comparación de planes",
     plans: [
       { name: "Básico", price: "5€", note: "Funcional, austero, vagamente castigado." },

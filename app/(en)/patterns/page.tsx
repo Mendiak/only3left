@@ -8,7 +8,7 @@ export const metadata = staticPageMetadata({
   locale: "en",
   title: "Dark Pattern Examples: The Full Catalogue",
   description:
-    "A working archive of 40 dark patterns — interface tactics that pressure, obscure, distract, or quietly preselect. Examples, psychology, and ethical fixes.",
+    `A working archive of ${patterns.length} dark patterns - interface tactics that pressure, obscure, distract, or quietly preselect. Examples, psychology, and ethical fixes.`,
   keywords: [
     "dark pattern examples",
     "list of dark patterns",

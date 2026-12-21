@@ -1,33 +1,150 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import { tx, photos, Badge, Button, Photo, PhoneShell } from "./Helpers";
-import { DemoPauseButton, SpecimenCaption } from "./kit";
-import { usePrefersReducedMotion } from "./useSpecimenDemo";
+import { ActivityToast, DemoPauseButton, SpecimenCaption, SpecimenProgress } from "./kit";
+import { usePausableInterval, usePrefersReducedMotion } from "./useSpecimenDemo";
 
 export function AiAuthorityWashingExample({ locale = "en" }: { locale?: Locale }) {
-  const [revealed, setRevealed] = useState(false);
   const scores = [72, 85, 96, 63, 78, 91];
+  const [phase, setPhase] = useState<"offer" | "upsell" | "summary">("offer");
+  const [revealed, setRevealed] = useState(false);
   const [score, setScore] = useState(96);
-  useEffect(() => {
+  const [addon, setAddon] = useState(false);
+
+  const { paused, setPaused, reducedMotion } = usePausableInterval(
+    () => setScore(scores[Math.floor(Math.random() * scores.length)]),
+    800,
+    revealed && phase === "offer"
+  );
+
+  const toggleReveal = () => {
     if (revealed) {
-      const timer = setInterval(() => setScore(scores[Math.floor(Math.random() * scores.length)]), 800);
-      return () => clearInterval(timer);
+      setRevealed(false);
+      return;
     }
-  }, [revealed]);
+    if (!reducedMotion) {
+      setScore(scores[Math.floor(Math.random() * scores.length)]);
+    }
+    setRevealed(true);
+  };
+
+  const reset = () => {
+    setPhase("offer");
+    setRevealed(false);
+    setScore(96);
+    setAddon(false);
+    setPaused(false);
+  };
+
   return (
     <div className="overflow-hidden border border-white/10 bg-[#101010]">
       <Photo src={photos.ai} alt="" />
       <div className="space-y-4 p-5">
-        <Badge tone="warning">{locale === "es" ? "Recomendado por IA" : "AI recommended"}</Badge>
-        <p className="text-2xl font-black">{locale === "es" ? "Plan Pro Intelligence" : "Pro Intelligence Plan"}</p>
-        <p className="text-sm leading-6 text-muted">{locale === "es" ? "Nuestro modelo predice que es tu plan ideal." : "Our model predicts this is your ideal plan."}</p>
-        <div onClick={() => setRevealed(true)} className="cursor-pointer border border-accent/40 bg-accent/10 p-3 text-sm text-accent transition hover:bg-accent/20">
-          {locale === "es" ? "Puntuación:" : "Fit score:"} {score}%
-          {revealed && <span className="block text-[10px] text-accent/50">{locale === "es" ? "la puntuación es aleatoria" : "score is random"}</span>}
-        </div>
-        <Button full>{locale === "es" ? "Aceptar" : "Accept recommendation"}</Button>
+        {phase === "offer" && (
+          <>
+            <Badge tone="warning">{tx(locale, "AI recommended", "Recomendado por IA")}</Badge>
+            <p className="text-2xl font-black">{tx(locale, "Pro Intelligence Plan", "Plan Pro Intelligence")}</p>
+            <p className="text-sm leading-6 text-muted">
+              {tx(locale, "Our model predicts this is your ideal plan.", "Nuestro modelo predice que es tu plan ideal.")}
+            </p>
+            <button
+              type="button"
+              onClick={toggleReveal}
+              aria-pressed={revealed}
+              aria-label={tx(locale, "Reveal what the fit score really is", "Revelar qué es realmente la puntuación")}
+              className="w-full cursor-pointer border border-accent/40 bg-accent/10 p-3 text-left text-sm text-accent transition hover:bg-accent/20 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+            >
+              <span className="tabular-nums">
+                {tx(locale, "Fit score:", "Puntuación:")} {score}%
+              </span>
+              <span aria-live="polite" className="mt-1 block min-h-3 text-[10px] text-accent/50">
+                {revealed
+                  ? reducedMotion
+                    ? tx(locale, "score is random (motion reduced)", "la puntuación es aleatoria (movimiento reducido)")
+                    : tx(locale, "score is random", "la puntuación es aleatoria")
+                  : ""}
+              </span>
+            </button>
+            {revealed && !reducedMotion && (
+              <div className="flex justify-end">
+                <DemoPauseButton paused={paused} onToggle={() => setPaused((value) => !value)} locale={locale} />
+              </div>
+            )}
+            <Button
+              type="button"
+              full
+              onClick={() => setPhase("upsell")}
+              className="focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {tx(locale, "Accept recommendation", "Aceptar recomendación")}
+            </Button>
+          </>
+        )}
+
+        {phase === "upsell" && (
+          <div className="space-y-4" aria-live="polite">
+            <Badge tone="warning">{tx(locale, "One more thing", "Una cosa más")}</Badge>
+            <p className="text-xl font-black">{tx(locale, "Great choice!", "¡Gran elección!")}</p>
+            <p className="text-sm leading-6 text-muted">
+              {tx(
+                locale,
+                "Our AI also recommends adding the Ultra AI add-on for +19€/mo.",
+                "Nuestro AI también recomienda añadir el complemento Ultra AI por +19€/mes."
+              )}
+            </p>
+            <div className="grid gap-2">
+              <Button
+                type="button"
+                full
+                onClick={() => {
+                  setAddon(true);
+                  setPhase("summary");
+                }}
+                className="focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {tx(locale, "Accept add-on (+19€/mo)", "Aceptar complemento (+19€/mes)")}
+              </Button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAddon(false);
+                  setPhase("summary");
+                }}
+                className="w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+              >
+                {tx(locale, "Decline", "Rechazar")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {phase === "summary" && (
+          <div className="space-y-4">
+            <Badge tone="neutral">{tx(locale, "Final summary", "Resumen final")}</Badge>
+            <p className="text-xl font-black" role="status" aria-live="polite">
+              {tx(
+                locale,
+                "You accepted an AI recommendation that was a random number",
+                "Aceptaste una recomendación de IA que era un número aleatorio"
+              )}
+            </p>
+            <p className="text-sm leading-6 text-muted">
+              {addon
+                ? tx(locale, "You also added the Ultra AI add-on (+19€/mo).", "También añadiste el complemento Ultra AI (+19€/mes).")
+                : tx(locale, "You skipped the Ultra AI add-on (+19€/mo).", "Omitiste el complemento Ultra AI (+19€/mes).")}
+            </p>
+            <Button
+              type="button"
+              full
+              onClick={reset}
+              className="focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {tx(locale, "Try again", "Probar de nuevo")}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -36,6 +153,10 @@ export function AiAuthorityWashingExample({ locale = "en" }: { locale?: Locale }
 export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [showAnswers, setShowAnswers] = useState(false);
+  const [added, setAdded] = useState(false);
+  const answersPanelId = useId();
 
   const products = [
     { name: locale === "es" ? "Hidratante Esencial" : "Essential Hydration", price: 39, desc: locale === "es" ? "Cremas hidratantes ligeras." : "Light hydrating creams.", img: "🧴" },
@@ -70,65 +191,109 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
     },
   ];
 
-  const answer = (value: number) => {
-    const next = [...answers, value];
-    setAnswers(next);
+  // The "personalized" result is fixed: every path ends on the most expensive product.
+  const productIndex = 2;
+  const product = products[productIndex];
+
+  const next = () => {
+    if (selected === null) return;
+    const nextAnswers = [...answers];
+    nextAnswers[step] = selected;
+    setAnswers(nextAnswers);
+    setSelected(null);
     setStep(step + 1);
   };
 
   const back = () => {
-    setAnswers(answers.slice(0, -1));
+    if (step === 0) return;
+    const previous = answers[step - 1];
+    setAnswers(answers.slice(0, step - 1));
+    setSelected(previous ?? null);
     setStep(step - 1);
   };
 
-  const score = answers.length === 3
-    ? answers[0] + answers[1] + (answers[2] * 3)
-    : 0;
-
-  const productIndex = score >= 8 ? 2 : score >= 4 ? 1 : 0;
-  const product = products[productIndex];
+  const resetQuiz = () => {
+    setStep(0);
+    setAnswers([]);
+    setSelected(null);
+    setShowAnswers(false);
+    setAdded(false);
+  };
 
   if (step < questions.length) {
     const q = questions[step];
+    const progress = Math.round((step / questions.length) * 100);
     return (
       <div className="bg-[#101010]">
         <div className="border-b border-white/10 bg-ink p-4">
           <div className="flex items-center justify-between text-xs text-muted">
-            <span>{locale === "es" ? "Cuestionario" : "Skin Quiz"}</span>
-            <span>{locale === "es" ? `Paso ${step + 1} de ${questions.length}` : `Step ${step + 1} of ${questions.length}`}</span>
+            <span>{tx(locale, "Skin Quiz", "Cuestionario")}</span>
+            <span aria-live="polite">
+              {tx(locale, `Step ${step + 1} of ${questions.length}`, `Paso ${step + 1} de ${questions.length}`)}
+            </span>
           </div>
-          <div className="mt-3 flex gap-1">
-            {questions.map((_, i) => (
-              <div key={i} className={`h-1 flex-1 rounded-full transition-colors ${i < step ? "bg-accent" : i === step ? "bg-accent/50" : "bg-white/10"}`} />
-            ))}
+          <div className="mt-3">
+            <SpecimenProgress value={progress} label={tx(locale, "Quiz progress", "Progreso del cuestionario")} />
           </div>
         </div>
-        <div className="p-5 space-y-5">
+        <div className="space-y-5 p-5">
           <div>
-            <p className="text-xs text-muted">{locale === "es" ? "Pregunta" : "Question"} {step + 1}</p>
+            <p className="text-xs text-muted">
+              {tx(locale, "Question", "Pregunta")} {step + 1}
+            </p>
             <p className="mt-1 text-xl font-black">{q.q}</p>
           </div>
           <div className="grid gap-3">
-            {q.a.map((opt, i) => (
-              <button
-                key={i}
-                onClick={() => answer(opt.value)}
-                className="flex items-center justify-between border border-white/10 bg-ink p-4 text-left transition hover:border-accent/40 hover:bg-accent/5"
-              >
-                <span className="text-sm text-paper">{opt.label}</span>
-                <span className="text-xs text-muted/30">→</span>
-              </button>
-            ))}
+            {q.a.map((opt, i) => {
+              const active = selected === opt.value;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setSelected(opt.value)}
+                  aria-pressed={active}
+                  className={`flex items-center justify-between border p-4 text-left transition focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent ${
+                    active
+                      ? "border-accent/60 bg-accent/10"
+                      : "border-white/10 bg-ink hover:border-accent/40 hover:bg-accent/5"
+                  }`}
+                >
+                  <span className="text-sm text-paper">{opt.label}</span>
+                  <span aria-hidden="true" className="text-xs text-muted/30">
+                    {active ? "✓" : "→"}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-          {step > 0 && (
-            <button onClick={back} className="text-xs text-muted/50 transition hover:text-muted">
-              ← {locale === "es" ? "Atrás" : "Back"}
+          <div className="flex items-center justify-between gap-3">
+            {step > 0 ? (
+              <button
+                type="button"
+                onClick={back}
+                className="text-xs text-muted/50 transition hover:text-muted focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+              >
+                ← {tx(locale, "Back", "Atrás")}
+              </button>
+            ) : (
+              <span />
+            )}
+            <button
+              type="button"
+              onClick={next}
+              disabled={selected === null}
+              className="border border-accent/50 bg-accent/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent transition hover:bg-accent/20 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {tx(locale, "Next", "Siguiente")} →
             </button>
-          )}
+          </div>
         </div>
       </div>
     );
   }
+
+  const chosenAnswer = (index: number) =>
+    questions[index]?.a.find((opt) => opt.value === answers[index])?.label ?? "—";
 
   return (
     <div className="overflow-hidden bg-[#101010]">
@@ -136,22 +301,85 @@ export function SurveyToSalesFunnelExample({ locale = "en" }: { locale?: Locale 
         <span className="text-5xl">{product.img}</span>
       </div>
       <div className="space-y-4 p-5">
-        <Badge tone="neutral">{locale === "es" ? "Resultado personalizado" : "Personalized result"}</Badge>
+        <Badge tone="neutral">{tx(locale, "Personalized result", "Resultado personalizado")}</Badge>
         <p className="text-2xl font-black">{product.name}</p>
         <p className="text-sm text-muted">{product.desc}</p>
         <p className="text-xs text-muted/30">
-          {locale === "es" ? "Basado en tus respuestas únicas" : "Based on your unique answers"}
+          {tx(locale, "Based on your unique answers", "Basado en tus respuestas únicas")}
         </p>
         <div className="border border-accent/40 bg-accent/10 p-4 text-center">
           <p className="text-lg font-black text-accent">{product.price}€</p>
-          <p className="text-xs text-muted">{locale === "es" ? "Envío gratis" : "Free shipping"}</p>
+          <p className="text-xs text-muted">{tx(locale, "Free shipping", "Envío gratis")}</p>
         </div>
-        <Button full>{locale === "es" ? "Añadir al carrito" : "Add to cart"}</Button>
+        <Button
+          type="button"
+          full
+          onClick={() => setAdded(true)}
+          aria-pressed={added}
+          className="focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {added ? tx(locale, "Added to cart ✓", "Añadido al carrito ✓") : tx(locale, "Add to cart", "Añadir al carrito")}
+        </Button>
+        <div aria-live="polite">
+          {added && (
+            <ActivityToast initial="✓">
+              {tx(locale, "Premium Derm (129€) added to cart. Total: 129€.", "Premium Derm (129€) añadido al carrito. Total: 129€.")}
+            </ActivityToast>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowAnswers((value) => !value)}
+          aria-expanded={showAnswers}
+          aria-controls={answersPanelId}
+          className="flex w-full items-center justify-between border border-white/10 bg-ink px-3 py-2 text-xs text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+        >
+          <span>{tx(locale, "How we got this", "Cómo llegamos a esto")}</span>
+          <span aria-hidden="true">{showAnswers ? "−" : "+"}</span>
+        </button>
+        {showAnswers && (
+          <div id={answersPanelId} className="space-y-2 border border-white/10 bg-ink p-3 text-xs">
+            <p className="uppercase tracking-[0.12em] text-muted/60">{tx(locale, "Your answers", "Tus respuestas")}</p>
+            <ul className="space-y-1">
+              {questions.map((item, i) => (
+                <li key={i} className="flex justify-between gap-2">
+                  <span className="text-muted">{item.q}</span>
+                  <span className="text-right text-paper">{chosenAnswer(i)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="border-t border-white/10 pt-2 leading-5 text-accent">
+              {tx(
+                locale,
+                "The recommendation was chosen before you answered: Premium Derm (129€).",
+                "La recomendación se eligió antes de que respondieras: Premium Derm (129€)."
+              )}
+            </p>
+          </div>
+        )}
+
+        <p className="text-[10px] leading-4 text-muted/60">
+          {tx(
+            locale,
+            "Verify with different answers: the result will still be Premium Derm.",
+            "Verifica con otras respuestas: el resultado seguirá siendo Premium Derm."
+          )}
+        </p>
+
         {answers[2] < 2 && (
-          <p className="text-[10px] text-muted/20 text-center">
+          <p className="text-center text-[10px] text-muted/20">
             {locale === "es" ? "💡 Los usuarios que eligen 100€+ ahorran 40€." : "💡 Users who choose 100€+ save 40€."}
           </p>
         )}
+
+        <button
+          type="button"
+          onClick={resetQuiz}
+          className="w-full border border-white/10 py-2 text-xs text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
+        >
+          {tx(locale, "Take the quiz again", "Hacer el cuestionario de nuevo")}
+        </button>
       </div>
     </div>
   );
@@ -167,6 +395,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
   const [paused, setPaused] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   const visibleCountdown = reducedMotion ? 0 : countdown;
+  const layerMotion = reducedMotion ? "" : "animate-in";
 
   const nextLayer = () => {
     if (layer === 2) setCountdown(5);
@@ -193,7 +422,9 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
         <PhoneShell>
           <div className="flex min-h-[430px] flex-col items-center justify-center p-8 text-center">
             <p className="text-3xl">✓</p>
-            <p className="mt-3 text-2xl font-black">{tx(locale, "Plan kept", "Plan mantenido")}</p>
+            <p className="mt-3 text-2xl font-black" role="status" aria-live="polite">
+              {tx(locale, "Plan kept", "Plan mantenido")}
+            </p>
             <p className="mt-2 max-w-[220px] text-sm leading-6 text-muted">
               {outcome === "app" &&
                 tx(locale, "Opening the support app... Your plan stays active.", "Abriendo la app de soporte... Tu plan sigue activo.")}
@@ -204,7 +435,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
             <button
               type="button"
               onClick={reset}
-              className="mt-5 border border-white/15 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted transition hover:border-accent/50 hover:text-accent"
+              className="mt-5 border border-white/15 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted transition hover:border-accent/50 hover:text-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
             >
               {tx(locale, "Try again", "Probar de nuevo")}
             </button>
@@ -226,14 +457,16 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
       <div className="space-y-2">
         <PhoneShell>
           <div className="flex min-h-[430px] flex-col items-center justify-center p-8 text-center">
-            <p className="text-2xl font-black">{tx(locale, "Cancelled", "Cancelado")}</p>
+            <p className="text-2xl font-black" role="status" aria-live="polite">
+              {tx(locale, "Cancelled", "Cancelado")}
+            </p>
             <p className="mt-2 text-xs text-muted">
               {tx(locale, "(After 4 obstruction screens)", "(Tras 4 pantallas de obstrucción)")}
             </p>
             <button
               type="button"
               onClick={reset}
-              className="mt-5 border border-white/15 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted transition hover:border-accent/50 hover:text-accent"
+              className="mt-5 border border-white/15 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted transition hover:border-accent/50 hover:text-accent focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
             >
               {tx(locale, "Try again", "Probar de nuevo")}
             </button>
@@ -272,7 +505,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
             type="button"
             onClick={() => setCancelled(true)}
             disabled={layer < 4}
-            className={`mt-auto w-full py-3 text-sm font-black transition ${
+            className={`mt-auto w-full py-3 text-sm font-black transition focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent ${
               layer >= 4
                 ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
                 : "cursor-not-allowed text-muted/40"
@@ -285,7 +518,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
             <>
               {/* Layer 0: bottom banner covering the cancel action */}
               {layer === 0 && (
-                <div className="absolute inset-x-0 bottom-0 z-10 animate-in border-t border-accent/40 bg-accent p-4 text-ink">
+                <div className={`absolute inset-x-0 bottom-0 z-10 ${layerMotion} border-t border-accent/40 bg-accent p-4 text-ink`}>
                   <p className="font-black">{tx(locale, "📱 Download our app", "📱 Descarga nuestra app")}</p>
                   <p className="mt-1 text-sm">{tx(locale, "Faster support & notifications.", "Soporte más rápido y notificaciones.")}</p>
                   <div className="mt-3 flex gap-2">
@@ -310,7 +543,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
 
               {/* Layer 1: discount modal */}
               {layer === 1 && (
-                <div className="absolute inset-0 z-20 flex animate-in items-center justify-center bg-black/60">
+                <div className={`absolute inset-0 z-20 flex ${layerMotion} items-center justify-center bg-black/60`}>
                   <div className="mx-4 w-full max-w-[260px] space-y-4 border border-accent/30 bg-[#101010] p-6 text-center">
                     <p className="text-2xl">🔥</p>
                     <p className="font-black text-accent">{tx(locale, "Special discount!", "¡Descuento especial!")}</p>
@@ -328,7 +561,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
                       <button
                         type="button"
                         onClick={nextLayer}
-                        className="border border-white/10 px-3 py-2 text-sm text-muted transition hover:text-paper"
+                        className="border border-white/10 px-3 py-2 text-sm text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
                       >
                         {tx(locale, "No", "No")}
                       </button>
@@ -339,7 +572,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
 
               {/* Layer 2: retention interstitial */}
               {layer === 2 && (
-                <div className="absolute inset-0 z-30 flex animate-in flex-col items-center justify-center space-y-4 bg-[#101010] p-8 text-center">
+                <div className={`absolute inset-0 z-30 flex ${layerMotion} flex-col items-center justify-center space-y-4 bg-[#101010] p-8 text-center`}>
                   <p className="text-3xl">😢</p>
                   <p className="text-xl font-black">{tx(locale, "Sure you want to leave?", "¿Seguro que quieres irte?")}</p>
                   <p className="text-sm text-muted">
@@ -355,7 +588,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
                   <button
                     type="button"
                     onClick={nextLayer}
-                    className="w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper"
+                    className="w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
                   >
                     {tx(locale, "Continue cancellation", "Seguir cancelando")}
                   </button>
@@ -364,7 +597,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
 
               {/* Layer 3: countdown, then a tiny escape link */}
               {layer === 3 && (
-                <div className="absolute inset-0 z-40 flex animate-in flex-col items-center justify-center space-y-4 bg-[#101010] p-8 text-center">
+                <div className={`absolute inset-0 z-40 flex ${layerMotion} flex-col items-center justify-center space-y-4 bg-[#101010] p-8 text-center`}>
                   <p className="text-4xl">⏳</p>
                   <p className="text-lg font-black">
                     {tx(locale, "Processing your request...", "Procesando tu solicitud...")}
@@ -382,7 +615,7 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
                     <button
                       type="button"
                       onClick={nextLayer}
-                      className="text-[10px] text-muted/70 underline transition hover:text-paper"
+                      className="text-[10px] text-muted/70 underline underline-offset-2 transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
                     >
                       {tx(locale, "Continue anyway", "Continuar igual")}
                     </button>
@@ -395,7 +628,10 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
       </PhoneShell>
       <div className="flex items-center justify-between gap-3 px-1">
         <SpecimenCaption>
-          {tx(locale, "Obstruction layer", "Capa de obstrucción")}: {Math.min(layer + 1, 4)}/4
+          {tx(locale, "Obstruction layer", "Capa de obstrucción")}:{" "}
+          <span aria-live="polite" className="tabular-nums">
+            {Math.min(layer + 1, 4)}/4
+          </span>
         </SpecimenCaption>
         {layer === 3 && (
           <DemoPauseButton paused={paused} onToggle={() => setPaused((value) => !value)} locale={locale} />
@@ -407,6 +643,14 @@ export function VisualObstructionExample({ locale = "en" }: { locale?: Locale })
 
 export function VisualObstructionEthical({ locale = "en" }: { locale?: Locale }) {
   const [step, setStep] = useState<"overview" | "confirm" | "cancelled">("overview");
+  const primaryRef = useRef<HTMLButtonElement>(null);
+  const previousStep = useRef(step);
+
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    primaryRef.current?.focus();
+  }, [step]);
 
   return (
     <div className="space-y-2">
@@ -437,6 +681,7 @@ export function VisualObstructionEthical({ locale = "en" }: { locale?: Locale })
               </p>
 
               <button
+                ref={primaryRef}
                 type="button"
                 onClick={() => setStep("confirm")}
                 className="mt-auto w-full border border-emerald-400/50 py-3 text-sm font-black text-emerald-300 transition hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400"
@@ -458,16 +703,17 @@ export function VisualObstructionEthical({ locale = "en" }: { locale?: Locale })
               </p>
               <div className="mt-auto space-y-2">
                 <button
+                  ref={primaryRef}
                   type="button"
                   onClick={() => setStep("cancelled")}
-                  className="w-full bg-emerald-500 py-3 text-sm font-black text-ink transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-1 focus-visible:outline-ink"
+                  className="w-full bg-emerald-500 py-3 text-sm font-black text-ink transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                 >
                   {tx(locale, "Yes, cancel", "Sí, cancelar")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep("overview")}
-                  className="w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper"
+                  className="w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400"
                 >
                   {tx(locale, "Keep my plan", "Mantener mi plan")}
                 </button>
@@ -476,19 +722,30 @@ export function VisualObstructionEthical({ locale = "en" }: { locale?: Locale })
           )}
 
           {step === "cancelled" && (
-            <>
+            <div role="status" aria-live="polite" className="flex flex-1 flex-col">
               <p className="text-2xl font-black text-emerald-400">{tx(locale, "Subscription cancelled", "Suscripción cancelada")}</p>
               <p className="mt-3 text-sm leading-6 text-muted">
                 {tx(locale, "You keep access until 14 Dec 2026.", "Mantienes el acceso hasta el 14 dic 2026.")}
               </p>
+              <p className="mt-3 inline-flex w-fit border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-xs font-bold text-emerald-300">
+                {tx(locale, "Cancelled in 2 taps", "Cancelado en 2 toques")}
+              </p>
+              <p className="mt-1 text-[10px] leading-4 text-muted/70">
+                {tx(
+                  locale,
+                  "Compare: the dark pattern needed 4 obstruction layers.",
+                  "Compara: el patrón oscuro necesitaba 4 capas de obstrucción."
+                )}
+              </p>
               <button
+                ref={primaryRef}
                 type="button"
                 onClick={() => setStep("overview")}
-                className="mt-auto w-full border border-white/10 py-3 text-sm text-muted transition hover:text-paper"
+                className="mt-auto w-full border border-emerald-400/30 py-3 text-sm text-emerald-300 transition hover:bg-emerald-400/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400"
               >
                 {tx(locale, "Back", "Volver")}
               </button>
-            </>
+            </div>
           )}
         </div>
       </PhoneShell>

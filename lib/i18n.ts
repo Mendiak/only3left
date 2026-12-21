@@ -4,12 +4,13 @@ export type Locale = "en" | "es";
 
 export const ui = {
   en: {
+    guide: "Guide",
     patterns: "Patterns",
     categories: "Categories",
     about: "About",
     random: "Random",
     explorePatterns: "Explore Patterns",
-    randomManipulation: "Random Manipulation",
+    randomManipulation: "Random pattern",
     featuredPatterns: "Featured Patterns",
     visualExample: "Visual Example",
     visualExampleIntro: "A simplified specimen designed to make the pattern recognizable at a glance.",
@@ -64,12 +65,13 @@ export const ui = {
     tryAdjusting: "Try adjusting your filters",
   },
   es: {
+    guide: "Guía",
     patterns: "Patrones",
     categories: "Categorías",
-    about: "Acerca",
-    random: "Aleatorio",
+    about: "Sobre",
+    random: "Al azar",
     explorePatterns: "Explorar patrones",
-    randomManipulation: "Manipulación aleatoria",
+    randomManipulation: "Un patrón al azar",
     featuredPatterns: "Patrones destacados",
     visualExample: "Ejemplo visual",
     visualExampleIntro: "Un espécimen simplificado diseñado para reconocer el patrón de un vistazo.",
@@ -82,7 +84,7 @@ export const ui = {
     origin: "Origen",
     built: "Creado con fines educativos.",
     heroSubtitle: "Patrones oscuros: una guía de campo sobre UX engañosa.",
-    heroText: "Un catálogo interactivo de técnicas usadas para influir en las decisiones de usuarios online.",
+    heroText: "Un catálogo interactivo de las tácticas que webs y apps usan para que decidas lo que ellas quieren.",
     catalogueIntro: "Un archivo de tácticas de interfaz que presionan, ocultan, distraen o preseleccionan en silencio.",
     heroTagline: "Museo digital de persuasión cuestionable",
     specimenLabel: "Espécimen vivo",
@@ -113,7 +115,7 @@ export const ui = {
     peopleViewing: "personas viendo esto",
     roomsLeft: "Solo quedan 3 habitaciones",
     bookNow: "Reservar ahora",
-    heroScroll: "Empezar por la definición",
+    heroScroll: "¿Qué es un patrón oscuro?",
     searchPatterns: "Buscar patrones...",
     allCategories: "Todas las categorías",
     anySeverity: "Cualquier toxicidad",
@@ -121,7 +123,7 @@ export const ui = {
     of_total: "de",
     clearFilters: "Limpiar",
     noResults: "No hay patrones que coincidan con tu búsqueda",
-    tryAdjusting: "Prueba a ajustar los filtros",
+    tryAdjusting: "Prueba a ajustar los filtros o límpialos para ver todos los patrones",
   },
 } as const;
 
