@@ -9,35 +9,31 @@ type PatternCardProps = {
   locale?: Locale;
 };
 
-const icons: Record<string, string> = {
-  "Urgency & Scarcity": "⚠️",
-  "Pricing Manipulation": "€",
-  "Subscription Traps": "↺",
-  "Interface Manipulation": "◐",
-  "Privacy Manipulation": "◼",
-  "Social Engineering": "!",
-  "Attention Capture": "∞",
-  "Mobile Addiction": "●",
-  "Trust & Authority Abuse": "★",
-};
-
 export function PatternCard({ pattern, locale = "en" }: PatternCardProps) {
   const displayPattern = localizePattern(pattern, locale);
 
   return (
-    <Link prefetch={false} href={localePath(locale, `/patterns/${pattern.slug}`)} className="group flex min-h-64 flex-col justify-between border border-white/10 bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
-      <div>
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <span className="text-3xl" aria-hidden="true">
-            {icons[pattern.category] ?? "!"}
-          </span>
-          <span className="text-right text-xs uppercase tracking-[0.2em] text-muted">{displayPattern.category}</span>
-        </div>
-        <h3 className="text-2xl font-semibold group-hover:text-accent">{displayPattern.title}</h3>
-        <p className="mt-3 leading-7 text-muted">{displayPattern.summary}</p>
+    <Link
+      prefetch={false}
+      href={localePath(locale, `/patterns/${pattern.slug}`)}
+      className="group flex h-full min-h-60 flex-col border border-white/10 bg-surface p-5 transition duration-300 ease-out hover:border-accent/60 hover:bg-raised hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <p className="text-[11px] font-medium uppercase leading-4 tracking-[0.2em] text-muted transition-colors group-hover:text-accent">
+          {displayPattern.category}
+        </p>
+        <span
+          aria-hidden="true"
+          className="shrink-0 text-sm leading-4 text-white/25 transition duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+        >
+          →
+        </span>
       </div>
-      <div className="mt-6">
-        <p className="mb-2 text-xs uppercase tracking-[0.22em] text-muted">{locale === "es" ? "Toxicidad" : "Toxicity"}</p>
+      <h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.01em] text-paper transition-colors group-hover:text-accent">
+        {displayPattern.title}
+      </h3>
+      <p className="mt-2.5 flex-1 text-sm leading-6 text-muted">{displayPattern.summary}</p>
+      <div className="mt-6 border-t border-white/10 pt-4">
         <SeverityMeter severity={pattern.severity} compact locale={locale} />
       </div>
     </Link>

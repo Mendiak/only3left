@@ -28,31 +28,25 @@ export function DefinitionSection({ locale }: { locale: Locale }) {
 
   return (
     <section className="border-y border-white/10 bg-surface/40" aria-labelledby="definition">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <div className="h-px w-full editorial-rule-full" />
-            <p className="mt-4 text-xs uppercase tracking-[0.28em] text-accent">{copy.eyebrow}</p>
-            <h2 id="definition" className="mt-3 text-3xl font-semibold sm:text-4xl">
+            <div className="editorial-rule-full h-px w-full" />
+            <p className="eyebrow mt-5">{copy.eyebrow}</p>
+            <h2 id="definition" className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {copy.heading}
             </h2>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={`${prefix}/dark-patterns`}
-                className="bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-paper"
-              >
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href={`${prefix}/dark-patterns`} className="btn-primary">
                 {copy.read}
               </Link>
-              <Link
-                href={`${prefix}/patterns`}
-                className="border border-white/20 px-5 py-3 text-sm font-semibold text-paper transition hover:border-accent hover:text-accent"
-              >
+              <Link href={`${prefix}/patterns`} className="btn-secondary">
                 {copy.browse}
               </Link>
             </div>
           </div>
 
-          <div className="space-y-5 text-lg leading-8 text-muted">
+          <div className="space-y-5 text-lg leading-8 text-muted lg:pt-12">
             {locale === "es" ? (
               <>
                 <p>

@@ -67,13 +67,13 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <figure className="relative self-center border border-white/10 bg-surface shadow-2xl shadow-black/40">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
-        <span className="text-xs uppercase tracking-[0.28em] text-accent">{copy.specimenLabel}</span>
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+        <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-accent">{copy.specimenLabel}</span>
         <button
           type="button"
           onClick={toggleAll}
           aria-pressed={allOn}
-          className={`border px-2.5 py-1.5 text-[10px] uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+          className={`inline-flex min-h-8 items-center border px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
             allOn
               ? "border-accent/60 bg-accent/15 text-accent"
               : "border-white/10 text-muted hover:border-accent/50 hover:text-accent"
@@ -106,7 +106,7 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
             <span aria-hidden="true" className="absolute -left-3 top-0 grid size-6 place-items-center rounded-full border border-accent bg-ink text-[10px] font-black text-accent">1</span>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs text-muted">
-                <span className="inline-block size-1.5 rounded-full bg-green-400 animate-dot-blink" aria-hidden="true" />
+                <span className="inline-block size-1.5 rounded-full bg-green-400 animate-dot-blink motion-reduce:animate-none" aria-hidden="true" />
                 <span>5 {copy.peopleViewing}</span>
               </div>
               <div className="flex items-center gap-1" role="img" aria-label={copy.specimenRating}>
@@ -136,7 +136,7 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
         <div className="relative">
           <div className={zone("urgency")}>
             <span aria-hidden="true" className="absolute -left-3 top-0 grid size-6 place-items-center rounded-full border border-accent bg-ink text-[10px] font-black text-accent">2</span>
-            <p className="text-4xl font-black text-accent animate-glow-pulse">{copy.specimenTitle}</p>
+            <p className="text-4xl font-black text-accent animate-glow-pulse motion-reduce:animate-none">{copy.specimenTitle}</p>
             <p className="mt-1 text-sm text-muted">{copy.specimenDesc}</p>
             <div className="mt-3">
               <div className="mb-1.5 flex items-center justify-between text-xs text-muted">
@@ -152,7 +152,7 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
                 aria-label={copy.roomsLeft}
               >
                 <div
-                  className="h-full rounded-full bg-accent animate-stock-drop"
+                  className="h-full rounded-full bg-accent animate-stock-drop motion-reduce:animate-none"
                   style={{ "--stock-width": "11%" } as CSSProperties}
                 />
               </div>
@@ -195,12 +195,12 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
           )}
         </div>
 
-        <div aria-hidden="true" className="w-full select-none bg-accent py-3 text-center text-sm font-bold uppercase tracking-widest text-ink">
+        <div aria-hidden="true" className="w-full select-none bg-accent py-3.5 text-center text-sm font-bold uppercase tracking-widest text-ink">
           {copy.bookNow}
         </div>
         <p className="sr-only">{copy.specimenDecorative}</p>
 
-        <div className="grid grid-cols-3 gap-2 text-center text-[10px] uppercase tracking-[0.16em]">
+        <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-medium uppercase tracking-[0.14em]">
           {trapKeys.map((key) => (
             <button
               key={key}
@@ -208,7 +208,7 @@ export function HeroSpecimen({ locale = "en" }: { locale?: Locale }) {
               onClick={() => toggle(key)}
               aria-expanded={isOn(key)}
               aria-controls={isOn(key) ? calloutId(key) : undefined}
-              className={`flex min-h-11 items-center justify-center border py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+              className={`flex min-h-11 items-center justify-center border px-2 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
                 isOn(key)
                   ? "border-accent/60 bg-accent/15 text-accent"
                   : "border-white/10 text-muted hover:border-accent/50 hover:text-accent"
@@ -280,15 +280,15 @@ function Callout({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="-mr-1 -mt-1 grid size-6 place-items-center text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="-mr-2 -mt-2 grid size-8 place-items-center text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span aria-hidden="true">×</span>
+          <span aria-hidden="true" className="text-base leading-none">×</span>
         </button>
       </div>
       <p className="mt-1 text-xs leading-5 text-muted">{note}</p>
       <Link
         href={href}
-        className="mt-2 inline-block text-[10px] uppercase tracking-[0.16em] text-accent link-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="mt-2 inline-block text-[10px] font-medium uppercase tracking-[0.16em] text-accent link-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {seeLabel} →
       </Link>

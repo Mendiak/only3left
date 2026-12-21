@@ -46,15 +46,16 @@ export function PatternSidebar({ locale = "en" }: PatternSidebarProps) {
 
   return (
     <nav aria-label={locale === "es" ? "Secciones" : "Sections"}>
-      <p className="mb-4 text-xs uppercase tracking-[0.22em] text-muted">
+      <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
         {locale === "es" ? "En esta página" : "On this page"}
       </p>
-      <ul className="space-y-2">
+      <ul className="space-y-1">
         {sections.map(({ id, key }) => (
           <li key={id}>
             <a
               href={`#${id}`}
-              className={`block border-l-2 py-1 pl-3 text-sm transition-all duration-200 ${
+              aria-current={activeId === id ? "location" : undefined}
+              className={`block border-l-2 py-1.5 pl-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
                 activeId === id
                   ? "border-accent text-paper"
                   : "border-white/10 text-muted hover:border-white/30 hover:text-paper"

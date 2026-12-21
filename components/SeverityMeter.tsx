@@ -9,26 +9,37 @@ type SeverityMeterProps = {
   locale?: Locale;
 };
 
+const severityTone: Record<Pattern["severity"], string> = {
+  1: "bg-emerald-400",
+  2: "bg-lime-400",
+  3: "bg-amber-400",
+  4: "bg-orange-400",
+  5: "bg-red-500",
+};
+
 export function SeverityMeter({ severity, compact = false, locale = "en" }: SeverityMeterProps) {
   const label = localizeToxicity(severity, locale) ?? toxicityLabel(severity);
 
-  const severityColors: Record<number, string> = {
-    1: "text-green-400/60",
-    2: "text-yellow-400/70",
-    3: "text-orange-400/80",
-    4: "text-red-400/90",
-    5: "text-red-500",
-  };
-
   return (
-    <div className="flex flex-wrap items-center gap-2" aria-label={locale === "es" ? `Toxicidad ${severity} de 5` : `Toxicity ${severity} out of 5`}>
-      <span className={compact ? "text-sm" : "text-lg"} aria-hidden="true">
-        <span className={severityColors[severity]}>
-          {"☠️".repeat(severity)}
-        </span>
-        <span className="opacity-25">{"☠️".repeat(5 - severity)}</span>
+    <div
+      role="img"
+      aria-label={locale === "es" ? `Toxicidad ${severity} de 5` : `Toxicity ${severity} out of 5`}
+      className="flex flex-wrap items-center gap-x-2.5 gap-y-1"
+    >
+      <span aria-hidden="true" className="flex items-center gap-1">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <span
+            key={i}
+            className={`${compact ? "h-1.5 w-3.5" : "h-2 w-5"} ${i < severity ? severityTone[severity] : "bg-white/10"}`}
+          />
+        ))}
       </span>
-      <span className="text-xs uppercase tracking-[0.22em] text-muted">{label}</span>
+      <span
+        aria-hidden="true"
+        className={`font-medium uppercase tracking-[0.18em] text-muted ${compact ? "text-[10px]" : "text-[11px]"}`}
+      >
+        {label}
+      </span>
     </div>
   );
 }

@@ -289,8 +289,12 @@ export function MetaToast({ locale = "en" }: { locale?: string }) {
         exiting ? "motion-safe:animate-toast-out" : "motion-safe:animate-toast-in"
       }`}
     >
+      <p role="status" className="sr-only">
+        {locale === "es" ? "Ha aparecido un aviso de demostración." : "A demo notification has appeared."}
+      </p>
       {toast.type !== "confirmshaming" && toast.type !== "hard-close" && (
         <button
+          type="button"
           onClick={dismiss}
           aria-label={locale === "es" ? "Cerrar este aviso" : "Dismiss this toast"}
           className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded text-xs text-muted transition hover:bg-white/5 hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent contrast-more:text-paper"

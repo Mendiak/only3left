@@ -36,17 +36,17 @@ export default function SpanishHomePage() {
       <DefinitionSection locale="es" />
 
       <FadeInView>
-        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8" aria-labelledby="featured-patterns">
-          <div className="mb-8 flex flex-col gap-3">
-            <div className="h-px w-full editorial-rule-full" />
-            <p className="text-xs uppercase tracking-[0.28em] text-accent">Exhibición A</p>
-            <h2 id="featured-patterns" className="text-3xl font-semibold sm:text-4xl">
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8" aria-labelledby="featured-patterns">
+          <div className="mb-9">
+            <div className="editorial-rule-full h-px w-full" />
+            <p className="eyebrow mt-5">Exhibición A</p>
+            <h2 id="featured-patterns" className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {ui.es.featuredPatterns}
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
             {featuredPatterns.map((pattern, i) => (
-              <FadeInView key={pattern.slug} delay={i * 80}>
+              <FadeInView key={pattern.slug} delay={i * 80} className="h-full">
                 <PatternCard pattern={pattern} locale="es" />
               </FadeInView>
             ))}
@@ -55,11 +55,12 @@ export default function SpanishHomePage() {
       </FadeInView>
 
       <FadeInView>
-        <section className="border-y border-white/10 bg-surface/70" aria-labelledby="interactive-specimens">
-          <div className="mx-auto grid max-w-6xl gap-5 px-5 py-16 sm:px-8 lg:grid-cols-3">
+        <section className="border-y border-white/10 bg-surface/40" aria-labelledby="interactive-specimens">
+          <div className="mx-auto grid max-w-6xl gap-5 px-5 py-20 sm:px-8 lg:grid-cols-3">
             <div className="lg:col-span-3">
-              <p className="text-xs uppercase tracking-[0.28em] text-accent">Especímenes interactivos</p>
-              <h2 id="interactive-specimens" className="mt-3 text-3xl font-semibold">
+              <div className="editorial-rule-full h-px w-full" />
+              <p className="eyebrow mt-5">Especímenes interactivos</p>
+              <h2 id="interactive-specimens" className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
                 Pequeñas manipulaciones, educadamente enmarcadas.
               </h2>
             </div>
@@ -71,15 +72,15 @@ export default function SpanishHomePage() {
       </FadeInView>
 
       <FadeInView>
-        <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8" aria-labelledby="categories">
-          <div className="mb-8">
-            <div className="h-px w-full editorial-rule-full" />
-            <p className="text-xs uppercase tracking-[0.28em] text-accent">Taxonomía</p>
-            <h2 id="categories" className="mt-3 text-3xl font-semibold">
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8" aria-labelledby="categories">
+          <div className="mb-9">
+            <div className="editorial-rule-full h-px w-full" />
+            <p className="eyebrow mt-5">Taxonomía</p>
+            <h2 id="categories" className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               Categorías
             </h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {categories.map((category, i) => (
               <FadeInView key={category.slug} delay={i * 60} className="h-full">
                 <CategoryCard category={category} locale="es" />

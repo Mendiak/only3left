@@ -65,7 +65,11 @@ export function CookieBanner({
   const isES = locale === "es";
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 animate-in border-t border-white/10 bg-[#0a0a0a] p-4 shadow-2xl shadow-black/60">
+    <div
+      role="region"
+      aria-label={isES ? "Aviso de cookies" : "Cookie notice"}
+      className="fixed bottom-0 left-0 right-0 z-50 animate-in border-t border-white/10 bg-[#0a0a0a] p-4 shadow-2xl shadow-black/60"
+    >
       <div className="mx-auto flex max-w-5xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="max-w-xl space-y-1">
           <p className="text-sm font-black">{isES ? "🍪 Aviso de cookies" : "🍪 Cookie notice"}</p>
@@ -77,12 +81,14 @@ export function CookieBanner({
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <button
+            type="button"
             onClick={() => { onReject(); setJustActed("reject"); }}
             className="border border-white/20 px-5 py-2.5 text-sm font-bold text-paper transition hover:bg-white/5"
           >
             {isES ? "Rechazar todo" : "Reject all"}
           </button>
           <button
+            type="button"
             onClick={() => { onAccept(); setJustActed("accept"); }}
             className="bg-accent px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-accent/80 active:scale-95"
           >
@@ -92,7 +98,11 @@ export function CookieBanner({
       </div>
 
       {justActed && (
-        <div className="mx-auto mt-3 max-w-5xl animate-in border border-accent/20 bg-accent/5 px-4 py-2 text-xs text-muted">
+        <div
+          role="status"
+          aria-live="polite"
+          className="mx-auto mt-3 max-w-5xl animate-in border border-accent/20 bg-accent/5 px-4 py-2 text-xs text-muted"
+        >
           {justActed === "accept"
             ? isES
               ? "Consentimiento guardado. También, sabemos que te gustan los covers malos de los 90."
@@ -100,7 +110,14 @@ export function CookieBanner({
             : isES
               ? "Preferencia guardada. Tranqui, no te vamos a mentir — aunque estéticamente duela."
               : "Preference saved. Don't worry, we won't lie to you — even if it's aesthetically painful."}
-          <button onClick={() => setDismissed(true)} className="ml-3 text-muted hover:text-muted">&times;</button>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            aria-label={isES ? "Cerrar aviso" : "Dismiss notice"}
+            className="ml-3 text-muted hover:text-muted"
+          >
+            &times;
+          </button>
         </div>
       )}
     </div>

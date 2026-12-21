@@ -51,19 +51,24 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
   const displayPattern = localizePattern(pattern, "es");
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(patternJsonLd(pattern, "es")) }}
       />
       <ProgressBar />
 
-      <nav className="mb-6 text-xs uppercase tracking-[0.2em] text-muted" aria-label="Navegación">
-        <Link href="/es/patterns" className="transition hover:text-paper">Patrones</Link>
-        <span className="mx-2">→</span>
+      <nav
+        className="mb-8 flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-muted"
+        aria-label="Navegación"
+      >
+        <Link href="/es/patterns" className="transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink">
+          Patrones
+        </Link>
+        <span aria-hidden="true" className="text-white/30">/</span>
         <Link
           href={`/es/categories/${slugify(pattern.category)}`}
-          className="text-accent transition hover:text-paper"
+          className="text-accent transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
         >
           {displayPattern.category}
         </Link>
@@ -72,34 +77,34 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
       <div className="lg:grid lg:grid-cols-[1fr_14rem] lg:gap-12">
         <article>
           <header className="border-b border-white/10 pb-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-accent">
-              <Link href={`/es/categories/${slugify(pattern.category)}`} className="transition hover:text-paper">
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-accent">
+              <Link href={`/es/categories/${slugify(pattern.category)}`} className="transition-colors hover:text-paper">
                 {displayPattern.category}
               </Link>
             </p>
-            <h1 className="mt-4 break-words text-4xl font-black sm:text-6xl">{displayPattern.title}</h1>
-            <p className="mt-6 text-xl leading-9 text-muted">{displayPattern.summary}</p>
+            <h1 className="mt-4 break-words text-balance text-4xl font-black leading-[0.95] tracking-[-0.03em] sm:text-6xl">{displayPattern.title}</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{displayPattern.summary}</p>
           </header>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.whatIsIt}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.whatIsIt}</h2>
               </div>
               <p className="mt-4 text-lg leading-8 text-muted">{displayPattern.description}</p>
             </section>
           </FadeInView>
 
-          <div className="py-10">
+          <div className="py-12">
             <LongformSection slug={pattern.slug} locale="es" />
           </div>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.howItWorks}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.howItWorks}</h2>
               </div>
               <p className="mt-4 text-lg leading-8 text-muted">
                 {displayPattern.title} hace que la acción preferida sea inmediata, emocional o visualmente dominante apoyándose en{" "}
@@ -110,10 +115,10 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
           </FadeInView>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.visualExample}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.visualExample}</h2>
               </div>
               <p className="mt-4 text-lg leading-8 text-muted">{ui.es.visualExampleIntro}</p>
               <div className="mt-6">
@@ -123,48 +128,48 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
           </FadeInView>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.psychology}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.psychology}</h2>
               </div>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {displayPattern.psychology.map((item) => (
-                  <span key={item} className="border border-white/10 bg-surface px-3 py-2 text-sm text-paper transition-colors hover:border-accent/50">
+                  <li key={item} className="border border-white/10 bg-surface px-3 py-1.5 text-sm text-paper/90">
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           </FadeInView>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.realWorldExample}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.realWorldExample}</h2>
               </div>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-5 space-y-4">
                 {displayPattern.examples.map((example) => (
-                  <li key={example} className="border-l-2 border-accent pl-4 text-lg leading-8 text-muted transition-colors hover:border-l-4">
+                  <li key={example} className="border-l-2 border-accent/70 pl-4 text-lg leading-8 text-muted">
                     {example}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-sm uppercase tracking-[0.22em] text-muted">
+              <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
                 {ui.es.origin}: {displayPattern.origin}
               </p>
             </section>
           </FadeInView>
 
           <FadeInView>
-            <section className="border-b border-white/10 py-10">
+            <section className="border-b border-white/10 py-12">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.ethicalAlternative}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.ethicalAlternative}</h2>
               </div>
-              <div className="mt-5 border border-emerald-400/40 bg-emerald-400/10 p-5 transition-all duration-300 hover:border-emerald-400/60 hover:shadow-lg hover:shadow-emerald-400/5">
-                <p className="text-lg leading-8 text-emerald-100">{displayPattern.ethicalAlternative}</p>
+              <div className="mt-5 border border-emerald-400/25 bg-emerald-400/[0.06] p-5 sm:p-6">
+                <p className="text-base leading-8 text-emerald-50/90 sm:text-lg">{displayPattern.ethicalAlternative}</p>
               </div>
             </section>
           </FadeInView>
@@ -173,7 +178,7 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
             <section className="py-10">
               <div className="flex items-center gap-3">
                 <div className="h-0.5 w-6 bg-accent" />
-                <h2 className="text-2xl font-semibold">{ui.es.toxicityMeter}</h2>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">{ui.es.toxicityMeter}</h2>
               </div>
               <div className="mt-5">
                 <SeverityMeter severity={pattern.severity} locale="es" />
@@ -197,8 +202,11 @@ export default async function SpanishPatternPage({ params }: PatternPageProps) {
           </FadeInView>
 
           <div className="border-t border-white/10 pt-8">
-            <Link href="/es/patterns" className="text-sm text-muted transition hover:text-paper">
-              ← Volver al catálogo
+            <Link
+              href="/es/patterns"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+            >
+              <span aria-hidden="true">←</span> Volver al catálogo
             </Link>
           </div>
           <PatternViewTracker pattern={{ slug: pattern.slug, title: localizePattern(pattern, "es").title, category: localizePattern(pattern, "es").category }} locale="es" />

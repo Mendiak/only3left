@@ -21,10 +21,10 @@ export default function SpanishPatternsPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
       <FadeInView>
-        <div className="mb-10">
-          <div className="h-px w-full editorial-rule-full" />
-          <p className="text-xs uppercase tracking-[0.28em] text-accent">Catálogo</p>
-          <h1 className="mt-4 text-4xl font-black sm:text-6xl">Catálogo de patrones oscuros</h1>
+        <div className="mb-12">
+          <div className="editorial-rule-full h-px w-full" />
+          <p className="eyebrow mt-5">Catálogo</p>
+          <h1 className="mt-4 text-balance text-4xl font-black leading-[0.95] tracking-[-0.03em] sm:text-6xl">Catálogo de patrones oscuros</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
             {patterns.length} fichas para reconocer la táctica, entender qué palanca psicológica activa y ver la alternativa ética. Filtra por categoría o toxicidad.
           </p>

@@ -6,17 +6,26 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  future: {
+    // Touch devices keep :hover after a tap; only apply hover styles when a
+    // real pointer is available so cards and chips never stay "stuck" active.
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
       colors: {
         ink: "#0b0b0b",
         surface: "#141414",
+        raised: "#1a1a1a",
         accent: "#ffe44d",
         paper: "#f5f5f5",
-        muted: "#888888",
+        muted: "#9a9a9a",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        lift: "0 24px 48px -24px rgba(0, 0, 0, 0.85)",
       },
       keyframes: {
         "slow-pulse": {
